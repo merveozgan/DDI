@@ -190,3 +190,13 @@ Hedef: bir `POST /api/predict/` isteği, en çok 10 ilaç için **5 saniyenin al
 | K4 | | Bekliyor | | |
 
 Değişiklik kuralı: Sözleşmede değişiklik gerekirse `API_SPEC.md` güncellenir, sürüm numarası artırılır (v0.1 → v0.2) ve ekibe haber verilir. Bir alan adı, onaysız ve haber verilmeden değiştirilmez.
+
+---
+
+## 10. v0.2 eklemeleri (backend'de uygulandı)
+
+İlaçlar ve ilaç detay sayfaları için iki uç nokta eklendi. İlaç alanları K2'nin veri tablosuyla uyumlu olmalıdır (onay bekliyor).
+
+- `GET /api/drugs/`: `q` verilmezse tüm ilaçlar (en çok 200), `q` verilirse en az 2 karakter ve en çok 20 sonuç. Her kayıt: `drug_id`, `name`, `active_ingredient`, `drug_class`, `usage`.
+- `GET /api/drugs/<drug_id>/`: tek ilaç kaydı; yoksa 404 ve `UNKNOWN_DRUG`.
+- Tahmin edici `analysis/predictor.py` içindeki `MockPredictor`'dur; K1'in modeli aynı arayüzü uygulayınca `settings.PREDICTOR` değiştirilir.

@@ -36,6 +36,13 @@ async function drugs(q) {
   const r = await fetch('/api/drugs/?q=' + encodeURIComponent(q));
   return (await r.json()).results.map(x => ({id:x.drug_id, n:x.name}));
 }
+async function drug(id) {
+  if (MOCK) return D.find(x => x.id == id);
+  const r = await fetch('/api/drugs/' + encodeURIComponent(id) + '/');
+  if (!r.ok) return null;
+  const x = await r.json();
+  return {id:x.drug_id, n:x.name, c:x.drug_class, u:x.usage};
+}
 function mock(ids) {
   const pairs = [];
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
@@ -79,7 +86,8 @@ const pages = {
     $('#recent').innerHTML = h.map(r => `<div class="cd"><div class="rw"><b>${when(r)}</b>${badge(top(r))}</div><p>${names(r)}</p></div>`).join('')
       || '<div class="cd"><p>Henüz analiz yapılmadı.</p></div>';
   },
-  drugs() {
+  async drugs() {
+    const all = await drugs(''); all.forEach(d => NM[d.id] = d.n);
     const q = $('#q'), draw = () => {
       const v = q.value.trim().toLowerCase(), r = D.filter(d => (d.n + d.id).toLowerCase().includes(v));
       $('#n').textContent = r.length + ' ilaç bulundu';
@@ -88,7 +96,7 @@ const pages = {
     };
     q.oninput = draw; draw();
   },
-  detail() {
+  async detail() {
     const d = D.find(x => x.id == document.body.dataset.drug);
     $('#out').innerHTML = d ? `<h1>${d.n}</h1><dl class="kv"><dt>Etken madde</dt><dd>${d.n}</dd><dt>İlaç sınıfı</dt><dd>${d.c}</dd><dt>Kullanım alanı</dt><dd>${d.u}</dd><dt>DrugBank kimliği</dt><dd>${d.id}</dd></dl><p class="nt">Kaynak: örnek veri (gerçek bilgiler veri tablosundan gelecek).</p><div class="rw"><button class="bt" data-add="${d.id}" data-n="${d.n}">İlacı analize ekle</button><a class="bt b2" href="/analiz/">Analize git</a></div>`
       : '<h2>İlaç bulunamadı</h2><p>Bu kimliğe sahip bir ilaç yok.</p>';

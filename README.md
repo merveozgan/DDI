@@ -6,7 +6,7 @@ API sözleşmesi: `API_SPEC.md`.
 
 ## Gereksinimler
 
-- Python 3.10 veya üzeri
+- Python 3.12 veya üzeri
 - Git
 
 ## Kurulum
@@ -53,7 +53,7 @@ Tarayıcıda şu adresleri açın:
 | Adres | Beklenen |
 |---|---|
 | http://127.0.0.1:8000/ | Ana sayfa |
-| http://127.0.0.1:8000/analiz/ | İlaç analizi sayfası (taslak) |
+| http://127.0.0.1:8000/analiz/ | İlaç analizi sayfası |
 | http://127.0.0.1:8000/api/health/ | `{"status": "ok", "api_version": "v0.1"}` |
 
 Sunucuyu durdurmak için terminalde `Ctrl+C` tuşlarına basın.
@@ -95,3 +95,29 @@ Geliştirme için varsayılan değerler yeterlidir. Gerçek bir sunucuya yükler
 - [ ] `GET /api/drugs/` (ilaç arama)
 - [ ] `POST /api/predict/` (tahmin)
 - [ ] İlaç analizi ve sonuç ekranları
+
+## Sayfalar (2. hafta)
+
+| Adres | Sayfa |
+|---|---|
+| `/` | Ana sayfa |
+| `/ilaclar/` ve `/ilaclar/<DrugBank ID>/` | İlaç listesi ve ilaç detayı |
+| `/analiz/` | Etkileşim analizi (ilaç seçme, analiz başlatma) |
+| `/sonuclar/` | Analiz sonuçları |
+| `/gecmis/` | Analiz geçmişi |
+| `/hakkinda/`, `/yardim/` | Hakkında, Yardım / SSS |
+
+Sayfalar Django API'sini kullanır. İlaçlar `analysis/migrations/0002_sample_drugs.py` ile yüklenen **örnek** ilaçlardır; tahmin sonuçları `MockPredictor`'dan gelir ve temsilidir, gerçek klinik bulgu değildir. Veri tabanını hazırlamak için `python manage.py migrate` yeterlidir. `static/js/app.js` başındaki `MOCK = true` yapılırsa sayfalar API'siz, tarayıcıda sahte veriyle çalışır (`/analiz/?mock=error` hata ekranını gösterir).
+
+## Backend / API
+
+| Uç nokta | Açıklama |
+|---|---|
+| `GET /api/health/` | Sunucu kontrolü |
+| `GET /api/drugs/?q=` | İlaç listesi ve arama |
+| `GET /api/drugs/<DrugBank ID>/` | İlaç detayı |
+| `POST /api/predict/` | Tahmin: `{"drugs": ["DB00515", "DB00531"]}` |
+
+Biçimler ve hata kodları için `API_SPEC.md`'ye bakın. Yeni ilaç eklemek için `python manage.py createsuperuser` ile yönetici oluşturup `/admin/` adresinden Drug kaydı girebilirsiniz.
+
+**Modeli bağlamak (K1):** `analysis/predictor.py` içindeki `MockPredictor` ile aynı arayüze (`predict(drug_ids, names)`) sahip bir sınıf yazın, `settings.py` içindeki `PREDICTOR` değerini o sınıfın yoluna çevirin.

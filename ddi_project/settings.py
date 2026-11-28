@@ -135,3 +135,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Tahmin edici: K1'in modeli hazır olunca buraya modelin sınıf yolunu yazın (bkz. analysis/predictor.py)
+PREDICTOR = 'analysis.predictor.MockPredictor'
+MAX_DRUGS = 10
