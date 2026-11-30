@@ -1,0 +1,1271 @@
+rxnorm_id,ilac_adi,kemoterapi_L01
+41126,fluticasone,False
+140587,celecoxib,True
+77492,tamsulosin,False
+596724,anagrelide,True
+276237,emtricitabine,False
+228783,frovatriptan,False
+253337,bevacizumab,True
+17767,Amlodipine,False
+7005,Mitoxantrone,True
+5553,Hydroxyzine,False
+10826,Trimetazidine,False
+1808,Bumetanide,False
+3109,Daunorubicin,True
+1998,Captopril,False
+720825,silodosin,False
+1819,Buprenorphine,False
+3995,Epirubicin,True
+644,Amiloride,False
+21949,cyclobenzaprine,False
+88249,montelukast,False
+337525,erlotinib,True
+6718,Melphalan,True
+7440,Nitrazepam,False
+6711,Melatonin,False
+36567,Simvastatin,False
+24698,fludarabine,True
+4496,Fluphenazine,False
+974779,obinutuzumab,True
+1147320,brentuximab vedotin,True
+82003,Docusate,False
+37776,temozolomide,True
+1547545,pembrolizumab,True
+1294580,Gemtuzumab ozogamicin,True
+2105,Carmustine,True
+7242,Naloxone,False
+612865,tocilizumab,False
+4493,Fluoxetine,False
+40254,Valproate,False
+19860,butalbital,False
+10582,levothyroxine,False
+83367,atorvastatin,False
+8339,Piperacillin,False
+1897,Calcium Carbonate,False
+6918,Metoprolol,False
+3041,Cytarabine,True
+324072,dimethicone,False
+342369,lenalidomide,False
+10473,Thiotepa,True
+10627,Tobramycin,False
+7226,Nadolol,False
+49276,Doxazosin,False
+19484,Bisoprolol,False
+20352,carvedilol,False
+32592,oxaliplatin,True
+3002,Cyclophosphamide,True
+662281,nilotinib,True
+7688,metaproterenol,False
+40048,Carboplatin,True
+1302966,carfilzomib,True
+5487,Hydrochlorothiazide,False
+54552,Perindopril,False
+1148495,crizotinib,True
+322167,Solifenacin,False
+12574,gemcitabine,True
+657797,temsirolimus,True
+714438,pazopanib,True
+121191,rituximab,True
+51499,irinotecan,True
+134547,bendamustine,True
+67109,Dalteparin,False
+32937,Paroxetine,False
+36117,salmeterol,False
+1232150,aflibercept,True
+358258,bortezomib,True
+1191,Aspirin,False
+1596,Bisacodyl,False
+5640,Ibuprofen,False
+10753,Tretinoin,True
+33738,pioglitazone,False
+22396,deflazacort,False
+103,mercaptopurine,True
+7804,Oxycodone,False
+141704,everolimus,True
+50097,fluindione,False
+235379,Pancrelipase,False
+4278,Famotidine,False
+6809,Metformin,False
+1364347,ponatinib,True
+8702,Procarbazine,True
+480167,lapatinib,True
+1712,Botulinum Toxin Type A,False
+6375,Levodopa,False
+57308,Topotecan,True
+325887,micafungin,False
+10180,Sulfamethoxazole,False
+11248,Vitamin B 12,False
+3350,Clodronic Acid,False
+6579,Magnesium Chloride,False
+1442981,Ibrutinib,True
+4511,Folic Acid,False
+72625,duloxetine,False
+282388,imatinib,True
+6468,Loperamide,False
+6058,Isosorbide Dinitrate,False
+11124,Vancomycin,False
+4083,Estradiol,False
+18631,Azithromycin,False
+1371041,ado-trastuzumab emtansine,False
+61381,olanzapine,False
+6851,Methotrexate,True
+4845,Glucosamine,False
+2409,Chlorthalidone,False
+325642,ertapenem,False
+712566,ofatumumab,True
+6703,Megestrol,False
+6205,Lactobacillus acidophilus,False
+435,Albuterol,False
+70727,Fiber,False
+17311,alizapride,False
+194000,capecitabine,True
+1094833,ipilimumab,True
+68244,Lamivudine,False
+7514,Norethindrone,False
+39230,urapidil,False
+8591,Potassium Chloride,False
+325646,aliskiren,False
+8745,Promethazine,False
+190521,abacavir,False
+2670,Codeine,False
+135056,lercanidipine,False
+1622,Bleomycin,True
+5032,Guaifenesin,False
+321064,olmesartan,False
+51272,quetiapine,False
+141626,colesevelam,False
+36437,Sertraline,False
+5492,Hydrocortisone,False
+10156,Sucralfate,False
+3498,Diphenhydramine,False
+6922,Metronidazole,False
+1272,Aztreonam,False
+263034,panitumumab,True
+38404,topiramate,False
+8183,Phenytoin,False
+2556,Citalopram,False
+5657,Ifosfamide,True
+100278,Lactobacillus casei rhamnosus,False
+300195,tenofovir disoproxil,False
+2418,Cholecalciferol,False
+3108,Dapsone,False
+57258,tizanidine,False
+214354,candesartan,False
+25025,Finasteride,False
+19790,brotizolam,False
+27392,tropisetron,False
+89013,aripiprazole,False
+2180,Cefazolin,False
+9002,Pyridoxal,False
+18330,arsenic trioxide,True
+7781,Oxazepam,False
+29046,Lisinopril,False
+57021,Teicoplanin,False
+1828,Busulfan,True
+6057,Isosorbide,False
+9899,Sodium Oxybate,False
+3639,Doxorubicin,True
+6901,Methylphenidate,False
+7646,Omeprazole,False
+3322,Diazepam,False
+87636,fexofenadine,False
+4179,Etoposide,True
+1147220,Vemurafenib,True
+5552,hydroxyurea,True
+7984,Penicillin V,False
+6980,Minocycline,False
+6574,Magnesium,False
+3521,Dipyridamole,False
+40790,pantoprazole,False
+214824,sevelamer,False
+26225,Ondansetron,False
+88014,rizatriptan,False
+42316,Tacrolimus,False
+3634,Dothiepin,False
+7517,Norfloxacin,False
+4603,Furosemide,False
+48203,Clavulanate,False
+39541,vinorelbine,True
+1193326,ruxolitinib,True
+11198,Vinblastine,True
+1895,Calcium,False
+228476,gatifloxacin,False
+105694,Epoetin Alfa,False
+3626,Domperidone,False
+3444,Dimenhydrinate,False
+2400,Chlorpheniramine,False
+68446,pemetrexed,True
+56512,Sodium polystyrene sulfonate,False
+2555,Cisplatin,True
+43611,latanoprost,False
+1298944,pertuzumab,True
+221147,POLYETHYLENE GLYCOL 3350,False
+6960,Midazolam,False
+3289,Dextromethorphan,False
+73044,repaglinide,False
+733,Ampicillin,False
+1362746,geranylgeranylacetone,False
+8787,Propranolol,False
+6470,Lorazepam,False
+56795,Sufentanil,False
+3008,Cyclosporine,False
+4441,Flecainide,False
+10239,Sulpiride,False
+338036,pegfilgrastim,False
+37617,tazobactam,False
+4816,Gliclazide,False
+283742,Esomeprazole,False
+8152,Phentermine,False
+36676,Sodium Bicarbonate,False
+6218,Lactulose,False
+2541,Cimetidine,False
+7052,Morphine,False
+26237,Granisetron,False
+187832,pregabalin,False
+20481,cefepime,False
+10829,Trimethoprim,False
+32863,pantethine,False
+11246,Vitamin A,False
+321988,Escitalopram,False
+224905,trastuzumab,True
+20063,calcium polycarbophil,False
+117055,alemtuzumab,False
+299635,alefacept,False
+1597876,nivolumab,True
+1347,Beclomethasone,False
+877510,romidepsin,True
+38413,torsemide,False
+139462,moxifloxacin,False
+3500,Diphenoxylate,False
+4917,Nitroglycerin,False
+236594,amphotericin B liposomal,False
+1605101,"insulin, isophane",False
+114979,rabeprazole,False
+2353,clorazepate,False
+10759,Triamcinolone,False
+1011,"Lymphocyte Immune Globulin, Anti-Thymocyte Globulin",False
+632,Mitomycin,True
+1369,Bendroflumethiazide,False
+9601,Scopolamine,False
+1156,ASPARAGINASE,True
+2023,Carbocysteine,False
+190376,linezolid,False
+19831,Budesonide,False
+46041,Alendronate,False
+10402,dronabinol,False
+9071,Quinine,False
+11289,Warfarin,False
+115264,Ibandronate,False
+90176,Iron,False
+10355,Temazepam,False
+52175,Losartan,False
+30257,moxonidine,False
+10379,Testosterone,False
+1098413,Vandetanib,True
+3407,Digoxin,False
+9997,Spironolactone,False
+2878,Cortisone,False
+29561,meropenem,False
+11202,Vincristine,True
+8150,Phenprocoumon,False
+4099,"Estrogens, Conjugated (USP)",False
+356887,levocetirizine,False
+69749,valsartan,False
+7454,Nitrofurantoin,False
+2598,Clonazepam,False
+11253,Vitamin D,False
+161,Acetaminophen,False
+8001,Pentazocine,False
+1256,Azathioprine,False
+8704,Prochlorperazine,False
+8703,Fenofibrate,False
+73645,valacyclovir,False
+35208,quinapril,False
+3443,Diltiazem,False
+1311089,defibrotide,False
+612,Aluminum Hydroxide,False
+1304122,"Influenza A virus vaccine, A-Victoria-361-2011 (H3N2)-like virus",False
+3423,Hydromorphone,False
+6691,Medroxyprogesterone,False
+31555,nebivolol,False
+54993,potassium citrate,False
+475230,degarelix,False
+4450,Fluconazole,False
+167,Acetazolamide,False
+56946,Paclitaxel,True
+239,Aclarubicin,True
+7407,Nicotine,False
+39993,zolpidem,False
+3098,Dacarbazine,True
+877015,levoleucovorin,False
+39786,venlafaxine,False
+8640,Prednisone,False
+72965,letrozole,False
+108118,Mometasone,False
+6472,Lovastatin,False
+72962,docetaxel,True
+4316,Felodipine,False
+2551,Ciprofloxacin,False
+53654,Nevirapine,False
+136411,sildenafil,False
+34132,pegaspargase,True
+29421,mecobalamin,False
+596205,ramelteon,False
+828529,"Albumin Human, USP",False
+5224,heparin,False
+10485,Thioguanine,True
+44157,Cladribine,True
+2709,Colistin,False
+70167,lenograstim,False
+2623,Clotrimazole,False
+318341,cetuximab,True
+5489,Hydrocodone,False
+10763,Triamterene,False
+36118,salmon calcitonin,False
+33764,Pirarubicin,True
+24947,ferrous sulfate,False
+274332,nateglinide,False
+1886,Caffeine,False
+77655,zoledronic acid,False
+282446,posaconazole,False
+2685,Colestipol,False
+38508,treosulfan,True
+73494,telmisartan,False
+31748,Nicorandil,False
+1114195,rivaroxaban,False
+28439,lamotrigine,False
+36387,"sennosides, USP",False
+62427,Ursodeoxycholate,False
+6915,Metoclopramide,False
+4301,Omega-3 Fatty Acids,False
+2193,Ceftriaxone,False
+8013,Pentoxifylline,False
+10454,Thiamine,False
+8782,Propofol,False
+623033,lubiprostone,False
+30225,morniflumate,False
+21241,clobazam,False
+139825,insulin detemir,False
+6902,Methylprednisolone,False
+10689,Tramadol,False
+78904,Chlormadinone,False
+25480,gabapentin,False
+2002,Carbamazepine,False
+10772,Trichlormethiazide,False
+8588,Potassium,False
+11473,pamidronate,False
+25033,Cefixime,False
+475342,dasatinib,True
+37985,tetrazepam,False
+5764,Indapamide,False
+968804,Cytarabine liposome,False
+36514,sibutramine,False
+5690,Imipenem,False
+1151,Ascorbic Acid,False
+21212,Clarithromycin,False
+7880,Pancreatin,False
+140108,Caspofungin,False
+301542,rosuvastatin,False
+5650,Idarubicin,True
+70223,Aldesleukin,False
+9796,Simethicone,False
+32968,clopidogrel,False
+6582,Magnesium Oxide,False
+3827,Enalapril,False
+9524,Sulfasalazine,False
+282357,fulvestrant,False
+4089,Estramustine,True
+4850,Glucose,False
+104129,Ispaghula husk,False
+4488,Floxuridine,True
+1544460,idelalisib,True
+10432,Thalidomide,False
+275635,desloratadine,False
+35296,Ramipril,False
+4582,Tegafur,True
+6813,Methadone,False
+996051,cabazitaxel,True
+3640,Doxycycline,False
+214555,Etanercept,False
+2590,Clobetasol,False
+25789,glimepiride,False
+2177,Cefadroxil,False
+1244014,vitamin D3,False
+195088,lopinavir,False
+9344,Ribavirin,False
+283838,darbepoetin alfa,False
+1150094,Bifidobacterium lactis,False
+107044,Rabbit anti-human T-lymphocyte globulin,False
+1908,Calcium Gluconate,False
+684879,pyridoxine,False
+1827,Buspirone,False
+2403,Chlorpromazine,False
+12062,Alfacalcidol,False
+134615,brimonidine,False
+4821,Glipizide,False
+233698,dronedarone,False
+69646,tinzaparin,False
+8638,prednisolone,False
+9863,Sodium Chloride,False
+723,Amoxicillin,False
+84857,anastrozole,False
+341248,ezetimibe,False
+1312397,regorafenib,True
+114477,Levetiracetam,False
+4125,Ethiodized Oil,False
+51428,"Insulin, Aspart, Human",False
+22299,Daptomycin,False
+7512,Norepinephrine,False
+6130,Ketamine,False
+328134,gefitinib,True
+6142,Ketoprofen,False
+3355,Diclofenac,False
+2582,Clindamycin,False
+183379,rivastigmine,False
+1100699,Linagliptin,False
+28894,lormetazepam,False
+1037042,dabigatran etexilate,False
+7821,Oxytetracycline,False
+25255,formoterol,False
+60207,dorzolamide,False
+1102129,boceprevir,False
+260101,Oseltamivir,False
+23088,dihydrocodeine,False
+8785,Propoxyphene,False
+84108,rosiglitazone,False
+8536,Polymyxin B,False
+18651,azosemide,False
+42347,Bupropion,False
+358255,aprepitant,False
+17300,alfuzosin,False
+52582,mesalamine,False
+1431738,asparaginase Erwinia chrysanthemi,False
+2622,clotiazepam,False
+787390,tapentadol,False
+10834,Trimipramine,False
+233272,bexarotene,True
+197,Acetylcysteine,False
+732,Amphotericin B,False
+15996,Mirtazapine,False
+8011,Pentostatin,True
+5514,Hydroxocobalamin,False
+2191,Ceftazidime,False
+2186,Cefotaxime,False
+4492,Fluorouracil,True
+1596450,Gentamicin,False
+11204,Vindesine,True
+9143,Ranitidine,False
+2635,Coal Tar,False
+3523,Dipyrone,False
+7396,Nicardipine,False
+4018,Ergocalciferol,False
+11413,Zidovudine,False
+3154,Demeclocycline,False
+10167,Sulbactam,False
+7994,Pentamidine,False
+519,Allopurinol,False
+1426454,Immunoglobulin A,False
+704,Amitriptyline,False
+7213,Ipratropium,False
+50610,Goserelin,False
+1311214,Serotonin,False
+8091,Petrolatum,False
+4890,Glutathione,False
+31448,nabumetone,False
+18993,benzonatate,False
+1116632,Ticagrelor,False
+6676,Meclizine,False
+191831,infliximab,False
+135091,mosapride,False
+154,Acenocoumarol,False
+1223,Atropine,False
+4337,Fentanyl,False
+10691,Tranexamic Acid,False
+2683,Colchicine,False
+8196,Phloroglucinol,False
+797195,fesoterodine,False
+54987,Potassium Acetate,False
+7023,Molsidomine,False
+7417,Nifedipine,False
+3264,Dexamethasone,False
+42781,Vitamin K 2,False
+700810,Lisdexamfetamine,False
+4502,Flurbiprofen,False
+72302,ropinirole,False
+73689,febuxostat,False
+67108,Enoxaparin,False
+16738,racecadotril,False
+283821,Rasburicase,False
+2231,Cephalexin,False
+10600,Timolol,False
+6038,isoniazid,False
+22701,dexpanthenol,False
+8351,Piracetam,False
+83818,irbesartan,False
+591781,eculizumab,False
+59763,Stavudine,False
+357977,sunitinib,True
+448,Ethanol,False
+20610,Cetirizine,False
+4815,Glyburide,False
+60245,imidapril,False
+9000,Pyridostigmine,False
+68442,Filgrastim,False
+11258,Vitamin K,False
+3247,Desipramine,False
+1307619,bosutinib,True
+7806,Oxygen,False
+6932,Miconazole,False
+17128,lansoprazole,False
+149,Acebutolol,False
+8691,Primidone,False
+28889,Loratadine,False
+18867,benazepril,False
+2358,Chlorhexidine,False
+44151,clofarabine,True
+7597,Nystatin,False
+1202,Atenolol,False
+596,Alprazolam,False
+16681,Acarbose,False
+37798,Terazosin,False
+263010,tositumomab,False
+11251,Vitamin B Complex,False
+32675,oxybutynin,False
+4124,Ethinyl Estradiol,False
+679314,paliperidone,False
+2447,Cholestyramine Resin,False
+8896,Pseudoephedrine,False
+2011,carbazochrome,False
+2578,Clemastine,False
+1520,Betaxolol,False
+7676,Opium,False
+3489,Diosmin,False
+3992,Epinephrine,False
+11194,Vidarabine,False
+37801,terbinafine,False
+7980,Penicillin G,False
+3449,Dimethindene,False
+262307,Felbinac,False
+70618,Penicillin,False
+2977,Cyclizine,False
+6406,Lipase,False
+20489,cefpodoxime,False
+6926,Mexiletine,False
+7285,Nefopam,False
+7393,Niacin,False
+120608,peginterferon alfa-2a,False
+1310594,polyethylene glycol 4000,False
+5781,Indomethacin,False
+10362,Teniposide,True
+6972,Mineral Oil,False
+1242987,vismodegib,True
+121243,voriconazole,False
+6719,Memantine,False
+11256,Vitamin E,False
+8134,Phenobarbital,False
+42375,Leuprolide,False
+3288,Dextroamphetamine,False
+1085787,butylscopolamine,False
+15657,decitabine,True
+4910,Glycerin,False
+30125,modafinil,False
+6585,Magnesium Sulfate,False
+34347,pramoxine,False
+70561,palonosetron,False
+5093,Haloperidol,False
+262323,ibritumomab tiuxetan,False
+2599,Clonidine,False
+42954,Vitamin B6,False
+5666,Immunoglobulin G,False
+68503,ziconotide,False
+1606853,polyethylene glycol 9000,False
+1045453,eribulin,True
+460132,darunavir,False
+6387,Lidocaine,False
+6581,Magnesium Hydroxide,False
+9384,Rifampin,False
+21406,coenzyme Q10,False
+214525,doxorubicin liposome,False
+119565,tolterodine,False
+62356,Folate,False
+7299,Neomycin,False
+10324,Tamoxifen,False
+8629,Prazosin,False
+6064,Isotretinoin,False
+613391,prasugrel,False
+153970,Hyoscyamine,False
+1514,Betamethasone,False
+7238,Nalbuphine,False
+41127,fluvastatin,False
+8611,Povidone-Iodine,False
+29523,meprednisone,False
+5470,Hydralazine,False
+228790,Dutasteride,False
+35636,Risperidone,False
+1749,Bromazepam,False
+2346,Chlorambucil,True
+82122,Levofloxacin,False
+42351,Lithium Carbonate,False
+8698,Probenecid,False
+21107,cilostazol,False
+40114,Guanfacine,False
+10395,Tetracycline,False
+3356,Dicloxacillin,False
+38967,tulobuterol,False
+1399,Benzocaine,False
+9947,Sotalol,False
+35255,Cisapride,False
+8308,Vitamin K 1,False
+6916,Metolazone,False
+136198,darifenacin,False
+235996,Erwinia asparaginase,False
+4452,Fludrocortisone,False
+283809,travoprost,False
+253182,"Regular Insulin, Human",False
+2626,Clozapine,False
+1362699,Indium,False
+7258,Naproxen,False
+113608,Fusidate,False
+6185,Labetalol,False
+1309210,Oil of garlic,False
+461016,Eszopiclone,False
+25120,flunisolide,False
+42331,Misoprostol,False
+8928,Psyllium,False
+69120,tiotropium,False
+40001,zopiclone,False
+19836,buflomedil,False
+73056,Risedronate,False
+1357536,tofacitinib,False
+1894,Calcitriol,False
+135391,olopatadine,False
+11359,Lutein,False
+37416,sultopride,False
+8120,Phenazopyridine,False
+125933,Cranberry preparation,False
+91516,Cyanocobalamin Co57,False
+11645,deferiprone,False
+595060,ranibizumab,False
+805452,romiplostim,False
+28031,Itraconazole,False
+38782,Triptorelin,False
+4053,Erythromycin,False
+734064,Desvenlafaxine,False
+1307298,enzalutamide,False
+7617,Octreotide,False
+6984,Minoxidil,False
+306266,entecavir,False
+33562,Foscarnet,False
+10767,Triazolam,False
+625,Ambroxol,False
+1364430,apixaban,False
+55679,rilmenidine,False
+1092437,belimumab,False
+10814,liothyronine,False
+819300,golimumab,False
+1372540,Cytosine,False
+11170,Verapamil,False
+6754,Meperidine,False
+319864,Cisatracurium,False
+68139,Rocuronium,False
+73710,paricalcitol,False
+85762,Ritonavir,False
+407990,cinacalcet,False
+5933,Iodine,False
+1753,Bromhexine,False
+50166,Fosinopril,False
+358263,tadalafil,False
+52356,magnesium citrate,False
+4885,Glutamine,False
+42547,Aurothiomalate,False
+10368,Terbutaline,False
+9794,Silymarin,False
+1242999,axitinib,True
+614373,deferasirox,False
+1251,Azacitidine,True
+35827,Ketorolac,False
+35302,Sirolimus,True
+618365,"synthetic conjugated estrogens, B",False
+274783,Insulin Glargine,False
+6466,Lomustine,True
+495881,sorafenib,True
+10737,Trazodone,False
+7145,Mycophenolic Acid,False
+29954,metopimazine,False
+307296,etoricoxib,False
+569,Eflornithine,True
+10438,Theophylline,False
+3403,Digitoxin,False
+1430438,Afatinib,True
+68092,lanreotide,False
+1535922,ramucirumab,True
+8375,placebo,False
+593411,sitagliptin,False
+1363268,cabozantinib,True
+5882,Interferon gamma-1b,False
+38400,atomoxetine,False
+337523,ixabepilone,True
+3100,Dactinomycin,True
+5879,Interferon Alfa-2a,False
+11002,Urea,False
+194337,Vorinostat,True
+27169,leflunomide,False
+321208,fondaparinux,False
+42463,Pravastatin,False
+4126,Amifostine,False
+1424911,dabrafenib,True
+75917,Interferon beta-1a,False
+86009,Insulin Lispro,False
+28908,loxoprofen,False
+39998,zonisamide,False
+17305,alginic acid,False
+47613,Calcium Citrate,False
+1369713,pomalidomide,False
+703,Amiodarone,False
+72143,Raloxifene,False
+733003,Plerixafor,False
+6313,Leucovorin,False
+25483,gadoteridol,False
+5880,Interferon Alfa-2b,False
+20498,Celiprolol,False
+31930,nomegestrol,False
+6628,Mannitol,False
+274771,nelarabine,True
+232158,rofecoxib,False
+221166,standardized senna concentrate,False
+4678,Ganciclovir,False
+22697,dexchlorpheniramine,False
+42372,Mupirocin,False
+2438,Cholesterol,False
+308814,Brown mixture,False
+281,Acyclovir,False
+41493,meloxicam,False
+7623,Ofloxacin,False
+4460,Flunitrazepam,False
+1292,Baclofen,False
+7441,Nitrendipine,False
+68149,mycophenolate mofetil,False
+6674,Mechlorethamine,True
+1425099,trametinib,True
+1889,Calcifediol,False
+237159,Levalbuterol,False
+7004,Mitotane,True
+275891,valganciclovir,False
+42319,Nizatidine,False
+1418,Benzoyl Peroxide,False
+24605,Etodolac,False
+641,Amikacin,False
+341018,anidulafungin,False
+719872,raltegravir,False
+739,Amsacrine,True
+59078,metaxalone,False
+18603,azelastine,False
+44,Mesna,False
+214470,denileukin diftitox,True
+993449,denosumab,False
+2194,Cefuroxime,False
+475969,etravirine,False
+117466,Tenofovir,False
+203219,Evening primrose oil,False
+596554,vildagliptin,False
+4719,Gemfibrozil,False
+5521,Hydroxychloroquine,False
+2019,Carbidopa,False
+2540,Cilastatin,False
+1311190,Gold,False
+32624,oxcarbazepine,False
+25486,Gadopentetate Dimeglumine,False
+68091,Dolasetron,False
+4333,Fenoterol,False
+11295,Water,False
+3541,Disopyramide,False
+274786,telithromycin,False
+1592254,pirfenidone,False
+8410,alteplase,False
+10594,Ticlopidine,False
+6845,Methocarbamol,False
+3638,Doxepin,False
+10114,Streptozocin,True
+8814,Epoprostenol,False
+69634,sargramostim,False
+83008,bicalutamide,False
+60212,Atovaquone,False
+194881,brinzolamide,False
+61148,Somatropin,False
+42612,Cromolyn,False
+8347,Pipobroman,True
+2176,Cefaclor,False
+38252,tianeptine,False
+1373478,dimethyl fumarate,False
+6135,Ketoconazole,False
+3364,Didanosine,False
+8356,Piroxicam,False
+1525,Bezafibrate,False
+4462,Fluocinonide,False
+1425,Benzydamine,False
+6606,Malathion,False
+6832,Methenamine,False
+6835,Methimazole,False
+880350,krill oil,False
+8328,Pilocarpine,False
+283810,bimatoprost,False
+1307404,linaclotide,False
+2062,Carboxymethylcellulose,False
+135447,donepezil,False
+42736,Dexrazoxane,False
+3628,Dopamine,False
+343047,Atazanavir,False
+1535457,ceritinib,True
+91601,Lymphocyte immune globulin,False
+234449,iodine-131-tositumomab,False
+8754,Propafenone,False
+196319,Palifermin,False
+4716,Gelatin,False
+33688,picosulfate sodium,False
+1311261,Maltose,False
+7824,Oxytocin,False
+4955,Glycopyrrolate,False
+358274,ambrisentan,False
+298869,eplerenone,False
+32915,Teriparatide,False
+484348,Omega-3 Acid Ethyl Esters (USP),False
+68099,famciclovir,False
+10869,Tropicamide,False
+6536,Lysine,False
+620216,maraviroc,False
+3251,desmopressin,False
+11423,Zinc Oxide,False
+1546277,bicarbonate ion,False
+33747,estropipate,False
+3393,Diflunisal,False
+83171,Cidofovir,False
+1374,Benserazide,False
+2020,Carbimazole,False
+10995,Uracil,False
+214468,Daunorubicin Liposomal,False
+7531,Nortriptyline,False
+27130,cefpirome,False
+591622,varenicline,False
+4508,Flutamide,False
+139896,enfuvirtide,False
+70598,fumarate,False
+2101,Carisoprodol,False
+3102,Danazol,False
+22696,dexbrompheniramine,False
+24942,ferrous gluconate,False
+1102261,telaprevir,False
+8132,Pheniramine,False
+1300786,mirabegron,False
+4077,Estazolam,False
+119771,doripenem,False
+285148,Bifidobacterium bifidum,False
+72257,interferon beta-1b,False
+11416,Zinc,False
+8718,Procyclidine,False
+37418,Sumatriptan,False
+21877,cyamemazine,False
+42682,Etidronate,False
+614391,abatacept,False
+709271,certolizumab pegol,False
+5691,Imipramine,False
+6404,Linseed Oil,False
+36453,sevoflurane,False
+1649480,ivabradine,False
+746741,Pramipexole,False
+400008,"Insulin, Glulisine, Human",False
+214342,calcium acetate,False
+620,Amantadine,False
+2597,Clomipramine,False
+9346,Riboflavin,False
+1012892,fingolimod,False
+24909,iron sucrose,False
+8570,Polyvinyl Alcohol,False
+24941,Ferrous fumarate,False
+236778,Trospium,False
+49247,dofetilide,False
+9639,Selegiline,False
+1373037,turmeric oil,False
+152610,certoparin,False
+114289,Indinavir,False
+14851,Vigabatrin,False
+55685,risedronic acid,False
+1534770,Yttrium,False
+816346,dexlansoprazole,False
+258494,exemestane,False
+37790,tenoxicam,False
+1091836,Roflumilast,False
+1009,Antithrombin III,False
+1760,Bromocriptine,False
+164,Acetate,False
+6371,Levamisole,False
+107051,Horse antihuman thymocyte gamma globulin,False
+26397,arbekacin,False
+5509,hydroquinone,False
+10391,Tetracaine,False
+41208,halobetasol,False
+10800,Trifluoperazine,False
+7812,Oxymetazoline,False
+358257,tolvaptan,False
+1311280,Platinum,False
+2356,Chlordiazepoxide,False
+214549,"Estrogens, Esterified (USP)",False
+3013,Cyproheptadine,False
+598,Alprostadil,False
+3131,Deferoxamine,False
+196102,basiliximab,False
+2116,Carteolol,False
+40138,Iloprost,False
+53694,nimesulide,False
+100213,Bifidobacterium Infantis,False
+296,Adenosine,False
+257844,Mefenamate,False
+1731071,fosaprepitant,False
+354770,natalizumab,False
+19768,bromopride,False
+278567,valdecoxib,False
+4459,Flunarizine,False
+22656,Desogestrel,False
+1603350,panobinostat,True
+4491,Fluorometholone,False
+38454,trandolapril,False
+10819,Trimebutine,False
+7243,Naltrexone,False
+23043,difluprednate,False
+10597,Tilidine,False
+3105,Dantrolene,False
+1901,Calcium Chloride,False
+27100,omacetaxine mepesuccinate,True
+35465,Rho(D) Immune Globulin,False
+52177,loteprednol etabonate,False
+897018,dalfampridine,False
+7975,Penicillamine,False
+8514,Polyethylene Glycol 400,False
+31914,tiagabine,False
+2449,Choline,False
+35619,rifaximin,False
+7674,Opipramol,False
+36709,sodium phosphate,False
+498509,pegaptanib,False
+2473,Chondroitin Sulfates,False
+662019,Pralatrexate,True
+253453,peginterferon alfa-2b,False
+114817,roxatidine,False
+2393,Chloroquine,False
+3361,Dicyclomine,False
+67031,Nadroparin,False
+327361,adalimumab,False
+39684,epinastine,False
+105695,epoetin beta,False
+1385,Benzbromarone,False
+629565,alglucosidase alfa,False
+42627,Deoxycholate,False
+38409,Toremifene,False
+115698,ziprasidone,False
+36717,sodium selenate,False
+1511,BETAHISTINE,False
+195085,efavirenz,False
+75207,bosentan,False
+89903,Potassium gluconate,False
+141366,naratriptan,False
+7398,Nicergoline,False
+284637,HYLAN G-F 20,False
+60548,exenatide,False
+55175,propiverine,False
+3616,Dobutamine,False
+142131,Magnesium Aspartate,False
+6878,Methylene blue,False
+711942,eltrombopag,False
+265323,MYCOPHENOLATE,False
+475968,liraglutide,False
+34905,proparacaine,False
+72435,anakinra,False
+105669,Polysaccharide iron complex,False
+60223,adapalene,False
+9793,silver sulfadiazine,False
+6929,Mianserin,False
+8686,Prilocaine,False
+3551,distigmine,False
+36726,sodium thiosulfate,False
+1424,Benztropine,False
+108088,Alclometasone,False
+134527,Nelfinavir,False
+5228,Heparinoids,False
+47622,calcium lactate,False
+6873,Methylcellulose,False
+16689,aceclofenac,False
+134748,rasagiline,False
+3254,Desonide,False
+302379,omalizumab,False
+8794,Propylthiouracil,False
+29365,calcipotriene,False
+321952,Pimecrolimus,False
+1309227,"cinnamon oil, leaf",False
+2592,Clofazimine,False
+596723,cerivastatin,False
+83395,Saquinavir,False
+28382,lacidipine,False
+8761,Propantheline,False
+1311370,Sodium succinate,False
+10171,Sulfadiazine,False
+10572,thyroid (USP),False
+228833,gadoversetamide,False
+73032,remifentanil,False
+7906,Paraffin,False
+196239,raltitrexed,True
+21842,cuprous oxide,False
+287637,Calcium Aspartate,False
+9478,Roxithromycin,False
+1311287,Calcitonin,False
+1291,Bacitracin,False
+9945,Sorbitol,False
+21149,ciprofibrate,False
+376,Corticotropin,False
+6765,tiopronin,False
+21090,ciclopirox,False
+35829,ranolazine,False
+3327,Diazoxide,False
+6963,Midodrine,False
+4448,Floxacillin,False
+6373,Levonorgestrel,False
+33724,pinaverium,False
+10493,Thiopental,False
+56443,Sodium Acetate,False
+618970,Canrenoate,False
+6876,Methyldopa,False
+32526,orgotein,False
+1086769,vilazodone,False
+8627,Prazepam,False
+1242127,glucarpidase,False
+7435,Nisoldipine,False
+8987,Pyrazinamide,False
+6750,Menthol,False
+16818,Acitretin,False
+114202,Lactate,False
+3743,Econazole,False
+9949,Soybean Oil,False
+114970,zafirlukast,False
+9873,Sodium Fluoride,False
+27334,hypromellose,False
+23796,ebastine,False
+214582,Glatiramer,False
+28395,lactitol,False
+2549,Cinnarizine,False
+1112973,belatacept,False
+30009,miglitol,False
+2410,Chlorzoxazone,False
+973,Antilymphocyte Immunoglobulin,False
+861634,pitavastatin,False
+4501,Flurazepam,False
+46303,Amisulpride,False
+306674,vardenafil,False
+83682,cefditoren,False
+2188,Cefotiam,False
+1546356,dabigatran,False
+802624,gadoxetate,False
+38574,trichloroacetaldehyde,False
+237162,Dexketoprofen,False
+8163,Phenylephrine,False
+31447,nabilone,False
+14584,Etonogestrel,False
+641465,armodafinil,False
+34322,potassium phosphate,False
+60307,entacapone,False
+31994,norgestimate,False
+2669,Cod Liver Oil,False
+10639,Tolperisone,False
+261435,Sodium ferric gluconate complex,False
+16521,adefovir,False
+29495,menatetrenone,False
+11055,Urokinase,False
+6448,Lithium,False
+1588,Biotin,False
+25037,cefdinir,False
+20823,chlorocresol,False
+9641,Selenium,False
+8825,Protamine Sulfate (USP),False
+618597,Eicosapentaenoate,False
+118886,Verteporfin,False
+1236136,Tocopherol,False
+7833,aminosalicylic acid,False
+597392,Human vaccinia immune globulin,False
+37925,orlistat,False
+190353,Daclizumab,False
+343048,Treprostinil,False
+6833,Methenolone,False
+1100072,abiraterone,False
+8589,Potassium Aspartate,False
+4112,Ethamsylate,False
+29008,lycopene,False
+44281,cevimeline,False
+1304974,icosapent ethyl,False
+3255,Desoximetasone,False
+66958,Pristinamycin,False
+11636,drospirenone,False
+231049,eletriptan,False
+47579,cabergoline,False
+2396,Chlorothiazide,False
+21102,Cilazapril,False
+857974,saxagliptin,False
+8727,Progesterone,False
+41144,gadodiamide,False
+9525,Salicylic Acid,False
+1218,Atracurium,False
+3418,Dihydroergotamine,False
+36108,Salsalate,False
+30131,moexipril,False
+99,6-Aminocaproic Acid,False
+847083,ustekinumab,False
+29170,magnesium trisilicate,False
+10635,Tolbutamide,False
+1227,Auranofin,False
+1310520,teriflunomide,False
+392509,Laronidase,False
+155046,Pentosan Polysulfate,False
+25126,fluocinolone,False
+22892,dichloralphenazone,False
+38260,tibolone,False
+1056,Aprotinin,False
+7715,Orphenadrine,False
+10237,Sulindac,False
+1492727,apremilast,False
+4637,Galantamine,False
+7814,Oxymorphone,False
+5956,Iohexol,False
+1303851,"Influenza A virus vaccine, A-California-7-2009 (H1N1)-like virus",False
+6760,Meprobamate,False
+18747,balsalazide,False
+228080,pirenoxine,False
+8076,Perphenazine,False
+42405,Muromonab-CD3,False
+42355,Fluvoxamine,False
+3648,Droperidol,False
+38085,thiocolchicoside,False
+8597,Potassium Iodide,False
+1310171,Gadolinium,False
+4100,Estrogens,False
+19737,bromfenac,False
+274964,ciclesonide,False
+6069,Ivermectin,False
+29410,mebeverine,False
+52769,Milrinone,False
+1364105,pasireotide,False
+623400,lacosamide,False
+2348,Chloramphenicol,False
+59308,CHROMIUM PICOLINATE,False
+616739,Rotigotine,False
+5281,Hesperidin,False
+62372,hyaluronate,False
+1484911,sofosbuvir,False
+4110,Ethambutol,False
+535,alpha 1-Antitrypsin,False
+90613,85 Strontium,False
+24524,ethyl loflazepate,False
+121047,Propionate,False
+139778,tegaserod,False
+1589,Biperiden,False
+1440046,lipegfilgrastim,False
+37935,tetrahydrozoline,False
+31565,nefazodone,False
+384455,tigecycline,False
+863035,bepotastine,False
+74667,zaleplon,False
+1992,Capsaicin,False
+23163,dihydroxyaluminum sodium carbonate,False
+27781,iopromide,False
+356988,efalizumab,False
+20890,lornoxicam,False
+34318,potassium perchlorate,False
+11371,Xipamide,False
+7895,Papaverine,False
+10109,Streptomycin,False
+135775,zolmitriptan,False
+1043,Apomorphine,False
+1767,Brompheniramine,False
+9991,Spiramycin,False
+10223,Sulfur,False
+78484,danaparoid,False
+23161,aldioxa,False
+24812,felbamate,False
+618278,Azelate,False
+2653,Cocaine,False
+236719,"Sodium Phosphate, Dibasic",False
+40575,zileuton,False
+81638,Strontium-89,False
+10256,Suramin,False
+6923,Metyrapone,False
+10825,Trimeprazine,False
+4182,Etretinate,False
+1427022,"Influenza B virus vaccine, B-Massachusetts-2-2012-like virus",False
+202912,Interferon Alfa-n1,False
+1592737,nintedanib,True
+234416,lanthanum carbonate,False
+853491,canakinumab,False
+618442,Tiaprofenate,False
+83515,eprosartan,False
+32613,oxaprozin,False
+42955,Levocarnitine,False
+19478,bismuth subsalicylate,False
+1815,Bupivacaine,False
+1825,Buserelin,False
+857953,"Influenza Virus Vaccine, Live Attenuated, B-Brisbane-60-2008 strain",False
+10811,Trihexyphenidyl,False
+358262,fosamprenavir,False
+16695,acemetacin,False
+5966,Iopamidol,False
+6529,Lynestrenol,False
+480,Alfentanil,False
+21766,crotamiton,False
+236809,Ginkgo biloba extract,False
+3014,Cyproterone,False
+33910,Isradipine,False
+3001,Cyclopentolate,False
+10510,Thiothixene,False
+25193,flupirtine,False
+637366,WHEAT DEXTRIN,False
+39954,Zinc Sulfate,False
+53692,nilvadipine,False
+33767,pirbuterol,False
+59943,imiquimod,False
+279645,almotriptan,False
+1599276,Sulfur Hexafluoride,False
+3392,Diflucortolone,False
+33055,pentaerythritol,False
+9068,Quinidine,False
+7426,Nimodipine,False
+4094,Estriol,False
+38685,trimethobenzamide,False
+4331,Fenoprofen,False
+52885,monofluorophosphate,False
+6475,Loxapine,False
+10636,Tolmetin,False
+35185,quazepam,False
+1841,Butorphanol,False
+3966,Ephedrine,False
+35780,ropivacaine,False
+689,Aminophylline,False
+19257,Bethanechol,False
+4256,Factor VIIa,False
+23247,methylsulfonylmethane,False
+8214,Lecithin,False
+10337,Taurine,False
+1359091,"TOCOPHERYL NICOTINATE, D-.ALPHA.",False
+253166,"synthetic conjugated estrogens, A",False
+279950,parecoxib,False
+56466,sodium citrate,False
+235535,Carbomer,False
+1242806,ingenol mebutate,False
+7773,Oxacillin,False
+6204,Lactobacillus,False
+8352,Pirenzepine,False
+19552,cefprozil,False
+236344,Saw palmetto extract,False
+81647,phenylbutyrate,False
+8175,Phenylpropanolamine,False
+588250,milnacipran,False
+725,Amphetamine,False
+1368001,alogliptin,False
+41967,salmon oil,False
+1813,Levobunolol,False
+8332,Pindolol,False
+314504,ANTI-INHIBITOR COAGULANT COMPLEX,False
+72236,fosphenytoin,False

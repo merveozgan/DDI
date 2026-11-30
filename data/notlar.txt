@@ -22,3 +22,26 @@ AÇIK NOKTALAR
 - DrugBank Vocabulary indirmesi kapalı; DRKG-TWOSIDES kimlik eşlemesi yapılmadı.
 - Risk etiketi (düşük/orta/yüksek) tanımlanmadı, danışmanla belirlenecek.
 - Negatif örnekler üretilmedi.
+
+Kalite kontrolü (twosides_kemo.csv.gz, 3.588.850 satır):
+- Boş değer: 0 (13 sütunun hepsinde)
+- Sayı olmayan kimlik: 0
+- Birebir tekrar, ters çift tekrar, kendisiyle eşleşen satır: 0
+Sonuç: veri temizleme gerektirmedi, satır silinmedi.
+
+DRKG onkoloji alt grafı: 207 kemoterapi (ATC L01) ilacı, 174.015 satır.
+İlişki türleri: ilaç-ilaç etkileşimi 131.118 (DrugBank), ilaç-yan etki 14.078,
+ilaç-gen (hedef 509, enzim 455, taşıyıcı 39 + Hetionet/GNBR), ilaç-hastalık.
+Yolak bilgisi ilaca doğrudan bağlı değil, gen üzerinden gelir.
+Dosya: drkg_onkoloji_altgraf.tsv
+
+DRKG alt grafı bölündü (207 kemoterapi ilacı, kaynak: drkg.tsv, 2020):
+- ilaç-ilaç etkileşimi 131.118; ilaç-yan etki 14.078; ilaç-hastalık 3.906
+- ilaç-gen 23.547; hedef/enzim/taşıyıcı 1.003
+- gen-yolak 43.539 (yalnızca Hetionet GpPW, yolak ilaca gen üzerinden bağlanır)
+
+İlaç listeleri: ilac_listesi_drugbank.csv (207 ilaç, 169 SMILES), ilac_listesi_rxnorm.csv (1.270 ilaç, 124 L01).
+Kimlik eşleme (DrugBank-RxNorm) henüz yok, Arzu ile ortak dosya yapılacak.
+
+
+
