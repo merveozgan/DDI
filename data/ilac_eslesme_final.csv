@@ -1,0 +1,208 @@
+drugbank_id,rxnorm_id_twosides,rxnorm_id_diger,durum,eslesme_yontemi,dogrulandi
+DB00002,318341,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00004,214470,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00023,1156,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00056,1294580,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00059,34132,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00072,224905,2103478;2107051;2174802;2280730;2289225;2700714,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00073,121191,2105824;2273510;2472325,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00112,253337,2046138;2268037;2599041;2627648;2700660;2712044;2749106,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00179,,227239,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB00188,358258,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00236,8347,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00261,596724,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00262,2105,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00276,739,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00290,1622,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00291,2346,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00293,196239,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00305,632,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00307,233272,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00309,11204,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00317,328134,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00322,4488,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00352,10485,1546005,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00361,39541,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00385,,31435,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB00398,495881,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00428,10114,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00432,,10803,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB00441,12574,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00444,10362,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00445,3995,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00488,,5296,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB00515,2555,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00526,32592,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00530,337525,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00531,3002,1545988;2679071,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00541,11202,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00544,4492,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00552,8011,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00570,11198,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00619,282388,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00631,44151,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00642,68446,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00648,7004,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00694,214468;3109,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00707,,333848,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB00762,51499,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00773,4179,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00791,,10996,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB00851,3098,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00853,37776,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00855,,683,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB00888,6674,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00928,1251,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00958,40048,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00970,3100,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00987,3041;968804,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB00992,,337068,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB00997,3639,142433;42512,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01005,5552,151871,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01008,1828,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01030,57308,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01033,103,1546028,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01042,6718,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01073,24698,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01101,194000,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01168,8702,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01169,18330,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01177,5650,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01181,5657,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01196,4089,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01204,7005,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01206,6466,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01229,56946,486610,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01248,72962,1299922,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01254,475342,1546019,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01259,480167,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01262,15657,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01268,357977,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01269,263034,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01280,274771,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB01590,141704,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB02546,194337,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB04106,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB04572,10473,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB04845,337523,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB04849,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB04865,27100,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB04868,662281,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB04907,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB04977,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB04996,,1733681,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB05015,,1543543,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB05109,,1716278,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB05168,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB05239,,1722365,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB05294,1098413,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB05578,1535922,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB05773,1371041,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB05889,,1942950,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB06043,,1855735,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB06176,877510,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06186,1094833,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06193,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06233,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06263,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06266,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06287,657797,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06317,,1726104,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB06366,1298944,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06589,714438,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06595,,1919083,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB06603,1603350,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06607,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06616,1307619,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06626,1242999,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06650,712566,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06769,134547,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06772,996051,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB06810,,6995,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB06813,662019,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08486,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08828,1242987,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08865,1148495,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08870,1147320,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08871,1045453,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08875,1363268,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08877,1193326,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08881,1147220,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08889,1302966,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08896,1312397,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08901,1364347,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08911,1425099,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08912,1424911,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08916,1430438,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB08935,974779,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB09010,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB09031,,1494066,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB09035,1597876,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB09037,1547545,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB09052,,1597258,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB09053,1442981,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB09054,1544460,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB09063,1535457,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB09073,,1601374,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB09074,,1597582,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB09077,,1606274,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB09078,,1603296,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB09079,1592737,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB09143,,1659191,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB09256,4582,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB09330,,1721560,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB09331,,1721947;2375130,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB09559,,1723738,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB09570,,1723735,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11363,,1727455,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11526,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB11581,,1747556,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11595,,1792776;1792781,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11616,33764,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB11617,239,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB11618,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB11630,,115243,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11641,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB11678,38508,,TWOSIDES'ta var,RxNav findRxcuiById (DRUGBANK),otomatik
+DB11714,,1919503,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11717,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB11718,,2049106,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11730,,1873916,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11737,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB11760,,2099704,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11793,,1918231,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11800,,2534233,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11828,,1940643,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11907,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB11945,,1875534,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11963,,2058848;2058849,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11967,,2049122,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB11999,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB12001,,1946825,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB12130,,2103164,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB12267,,1921217,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB12332,,1862579,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB12483,,1945077,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB12498,,2054068;2054077,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB12832,,8637,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB12902,,38865,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB12967,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13069,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13164,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13243,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13304,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13318,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13334,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13339,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13375,,80726,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB13543,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13647,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13677,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13809,,2473230,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB13811,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13832,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB13874,,1940332,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB13896,,1721264,"RxNorm var, TWOSIDES'ta yok",RxNav findRxcuiById (DRUGBANK),otomatik
+DB14947,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB14951,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
+DB15575,,,RxNorm yok,RxNav findRxcuiById (DRUGBANK),otomatik
