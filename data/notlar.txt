@@ -1,47 +1,112 @@
-Tarih: 27-28.10.2026
+PROJE NOTLARI - K2 (Ibrahim): veri ve bilgi grafi
+Baslangic tarihi: 27-28.10.2026 (sonraki bloklar asagida tarihleriyle)
 
 KAYNAKLAR
-- DRKG: GitHub gnn4dr/DRKG, 2020 sürümü, 27.10.2026'da indirildi.
-  drkg.tsv: 5.874.261 satır, 24.313 benzersiz ilaç.
-  Lisans: Apache-2.0; içindeki DrugBank, GNBR, STRING CC BY-NC.
-- TWOSIDES: nsides.io (OffSIDES/TwoSIDES), 27.10.2026'da indirildi.
-  42.920.391 satır, 2.357 benzersiz ilaç. Veri eski (güncelleme planlanıyor).
-- RxNav (ATC L01): 266 ilaç, 28.10.2026'da çekildi.
+- DRKG: GitHub gnn4dr/DRKG, 2020 surumu.
+  drkg.tsv: 5.874.261 satir, 24.313 benzersiz ilac, 107 iliski turu, 13 varlik turu.
+  Lisans: Apache-2.0; icindeki DrugBank, GNBR, STRING kisimlari CC BY-NC.
+- TWOSIDES: nsides.io (OffSIDES/TwoSIDES).
+  42.920.391 satir, 2.357 benzersiz ilac. Veri eski (kaynak sayfasi da belirtiyor).
+- RxNav (ATC L01): 266 ilac.
+- Indirme tarihleri yazilmadi.
 
-KEMOTERAPİ İLAÇLARI
-- DRKG'de ATC L01: 207 ilaç (DrugBank kimliği).
-- TWOSIDES'ta L01: 124 ilaç (RxNorm kimliği).
-- İki sayı farklı kaynaklardan, doğrudan karşılaştırılamaz.
+KEMOTERAPI ILACLARI
+- DRKG'de ATC L01: 207 ilac (DrugBank kimligi).
+- TWOSIDES'ta L01: 124 ilac (RxNorm kimligi).
+- Iki sayi farkli kaynaklardan, dogrudan karsilastirilamaz.
 
-ÜRETİLEN VERİ
-- twosides_kemo.csv.gz: L01 ilacı içeren 3.588.850 satır (58 MB, GitHub'a yüklenmedi).
-- twosides_kemo_ciftler.csv: 23.580 benzersiz ilaç çifti, 1,4 MB.
-  Sütunlar: ilaç 1/2 RxNorm kimliği ve adı, yan_etki_sayisi, max_prr, ort_prr.
+URETILEN VERI
+- twosides_kemo.csv.gz: L01 ilaci iceren 3.588.850 satir (58 MB, Drive'da, GitHub'a yuklenmedi).
+- twosides_kemo_ciftler.csv: 23.580 benzersiz ilac cifti, 1,4 MB.
+  Sutunlar: ilac 1/2 RxNorm kimligi ve adi, yan_etki_sayisi, max_prr, ort_prr.
+- yan_etki_dagilimi.csv: 9.514 benzersiz yan etki (condition_meddra_id, yan_etki_adi, cift_sayisi).
 
-AÇIK NOKTALAR
-- DrugBank Vocabulary indirmesi kapalı; DRKG-TWOSIDES kimlik eşlemesi yapılmadı.
-- Risk etiketi (düşük/orta/yüksek) tanımlanmadı, danışmanla belirlenecek.
-- Negatif örnekler üretilmedi.
+KALITE KONTROLU (twosides_kemo.csv.gz, 3.588.850 satir)
+- Bos deger: 0 (13 sutunun hepsinde)
+- Sayi olmayan kimlik: 0
+- Birebir tekrar, ters cift tekrar, kendisiyle eslesen satir: 0
+Sonuc: veri temizleme gerektirmedi, satir silinmedi.
 
-Kalite kontrolü (twosides_kemo.csv.gz, 3.588.850 satır):
-- Boş değer: 0 (13 sütunun hepsinde)
-- Sayı olmayan kimlik: 0
-- Birebir tekrar, ters çift tekrar, kendisiyle eşleşen satır: 0
-Sonuç: veri temizleme gerektirmedi, satır silinmedi.
+DRKG ONKOLOJI ALT GRAFI
+- 207 kemoterapi (ATC L01) ilaci, 174.015 satir. Dosya: drkg_onkoloji_altgraf.tsv
+- Iliski turleri: ilac-ilac etkilesimi 131.118 (DrugBank), ilac-yan etki 14.078,
+  ilac-gen (hedef 509, enzim 455, tasiyici 39 + Hetionet/GNBR), ilac-hastalik.
+- Yolak bilgisi ilaca dogrudan bagli degil, gen uzerinden gelir.
+- Alt graf bolundu:
+  ilac-ilac etkilesimi 131.118; ilac-yan etki 14.078; ilac-hastalik 3.906;
+  ilac-gen 23.547; hedef/enzim/tasiyici 1.003;
+  gen-yolak 43.539 (yalnizca Hetionet GpPW).
+- Alt graf dosyalari ve relation_glossary.tsv Drive'da (Arzu ile paylasildi).
 
-DRKG onkoloji alt grafı: 207 kemoterapi (ATC L01) ilacı, 174.015 satır.
-İlişki türleri: ilaç-ilaç etkileşimi 131.118 (DrugBank), ilaç-yan etki 14.078,
-ilaç-gen (hedef 509, enzim 455, taşıyıcı 39 + Hetionet/GNBR), ilaç-hastalık.
-Yolak bilgisi ilaca doğrudan bağlı değil, gen üzerinden gelir.
-Dosya: drkg_onkoloji_altgraf.tsv
+ILAC LISTELERI VE KIMLIK ESLEME
+- ilac_listesi_drugbank.csv: 207 ilac, 169 SMILES.
+- ilac_listesi_rxnorm.csv: 1.270 ilac, 124 L01.
+- ilac_eslesme_final.csv: DrugBank-RxNorm eslemesi (RxNav findRxcuiById).
+  207 ilacin 118'i TWOSIDES'ta var, 54'unun RxNorm'u var ama TWOSIDES'ta yok, 35'inin RxNorm'u yok.
+  Eslesme otomatik, elle dogrulanmadi.
+- ilac_eslesme_kontrol.csv: coklu ve eslesmeyen ilaclarin adaylari.
+- TWOSIDES'taki 1.146 partner ilacin DrugBank karsiligi yok (grafa baglanamiyor).
 
-DRKG alt grafı bölündü (207 kemoterapi ilacı, kaynak: drkg.tsv, 2020):
-- ilaç-ilaç etkileşimi 131.118; ilaç-yan etki 14.078; ilaç-hastalık 3.906
-- ilaç-gen 23.547; hedef/enzim/taşıyıcı 1.003
-- gen-yolak 43.539 (yalnızca Hetionet GpPW, yolak ilaca gen üzerinden bağlanır)
+02.12.2026
+- Veri sozlugu hazirlandi (veri_sozlugu.docx) ve graf semasi hazirlandi (graf_semasi.docx).
+- Aciklama fonksiyonu yazildi (aciklama.py): iki ilacin ortak enzim, hedef, tasiyici, gen,
+  yolak ve yan etkisini gosteriyor. Adlar hetionet-v1.0-nodes.tsv dosyasindan (47.031 kayit).
+- Ad kapsami (onkoloji alt grafi): Compound 1.337/3.445, Gene 4.616/4.993,
+  Side Effect 2.192/2.192, Disease 32/863, Pharmacologic Class 43/43, Atc 0/237.
+- Adsiz 377 genin 14'u Gene::drugbank:BE.. bicimi, 363'u Entrez numarasi ama Hetionet listesinde yok.
+- Iliski adlari sonuna tur cifti ekliyor (ornek: DRUGBANK::enzyme::Compound:Gene).
+  Yon: ilac basta, istisna DGIDB (Gene -> Compound) ve PCiC (Pharmacologic Class -> Compound).
+  En sik 25 iliski turu kontrol edildi.
+- Danisman ornek listesi hazirlandi (aciklama_ornekleri_danisman.xlsx, 26 cift):
+  15 cift TWOSIDES'ta cok yan etki bildirilen, 11 cift cok ortak enzimli.
+  Merve uzerinden danismanlara iletilecek; klinik_anlamli_mi sutunu doldurulacak.
+- Not: CYP3A4 gibi cok ilacin ortak enzimi zayif kanit. Ayni gruptan ilaclar
+  (sisplatin-karboplatin gibi) birlikte kullanilmaz, bilerek listede.
 
-İlaç listeleri: ilac_listesi_drugbank.csv (207 ilaç, 169 SMILES), ilac_listesi_rxnorm.csv (1.270 ilaç, 124 L01).
-Kimlik eşleme (DrugBank-RxNorm) henüz yok, Arzu ile ortak dosya yapılacak.
+ACIK NOKTALAR
+- DrugBank vocabulary ve full XML indirmesi kapali. Partner ilaclarin eslesmesi icin
+  Wikidata/RxNav secenegi var, ama Arzu'nun cevabina bagli.
+- Arzu'dan beklenen: model hangi ilac kimligini istiyor, hangi yan etkiler secilecek,
+  partner ilaclar kullanilacak mi, "uyusmadi" denen eslesmenin detayi.
+- Risk etiketi (dusuk/orta/yuksek) tanimlanmadi, Merve ve danismanlarla belirlenecek.
+- Negatif ornekler uretilmedi.
+- DRKG icindeki ilac-ilac etkilesim kenarlari test ciftlerinden cikarilmali (veri sizintisi).
 
+09.12.2026 - Arzu'nun nihai paketi (CancerDDI_Clean_20_epoch_dropout_fixed) icin DRKG aciklamalari
+- Script: aciklama_283.py (tam drkg.tsv uzerinden). Ciktilar aciklama_283/ klasorunde:
+  ilac_komsu_283.csv (141.739 satir), cift_aciklama_2443.csv ve .json, kapsam_raporu.txt.
+- 2.443 ciftin 2.237'si aciklanabildi. 191 cift DrugBank kimligi eksik ilac iceriyor,
+  15 cift Megestrol (DB19378) iceriyor; bu kimlik DRKG'de yok.
+- Aciklanabilir ciftlerin %57,3'unde en az bir ortak enzim veya hedef var (test: %55,3).
+  Ortak enzimin cogu CYP3A4 (876 cift), zayif kanit.
+- Kontrol: mercaptopurine-azathioprine icin ortak enzim TPMT ve XDH, drkg.tsv'den dogrudan sorguyla ayni.
+- Sorulacak: Megestrol icin Arzu DB19378 vermis; DRKG/Hetionet'te DB00351 "Megestrol acetate" var.
 
+09.12.2026 - Esleme karsilastirmasi (Arzu 01_drug_mapping.csv ile ilac_eslesme_final.csv)
+- Script: eslesme_karsilastir.py, cikti: eslesme_karsilastirma.csv.
+- Ortak DrugBank ID: 23, hepsi uyumlu (ayni RxNorm). Iki yonde de celiski yok:
+  ayni RxNorm iki dosyada farkli DrugBank'a baglanmamis.
+- Modeldeki 286 ilacin 26'si kemoterapi (RxNav L01). Kalan 260 ilac partner ilac.
+  2.443 ciftin hepsinde en az bir L01 ilac var.
+- 26 L01 ilacindan 23'u K2 eslemesiyle ayni. Vincristine ve Arsenic trioxide'in
+  Arzu'da DrugBank kimligi yok; K2 eslemesi DB00541 ve DB01169 veriyor (RxNorm ayni).
+  Celecoxib RxNav'da L01XX33 ama DRKG'nin 207 L01 listesinde yok.
+- Medroxyprogesterone ve Megestrol L01 degil (hormon, L02), K2 eslemesinde yoklar.
 
+09.12.2026 - Gecici esleme eklendi (aciklama_283.py, GECICI sozlugu)
+- Vincristine -> DB00541, Arsenic trioxide -> DB01169 (Arzu onaylamadi; ayni RxNorm K2 eslemesinde bu kimliklere bagli).
+  Bu ciftlerde eslesme_notu sutunu dolu.
+- Yeni kapsam: 2.443 ciftin 2.421'i aciklanabildi; %57,3'unde ortak enzim/hedef (test: %54,8).
+- Kalan 22 cift: Megestrol (DB19378 DRKG'de yok) 16, Medroxyprogesterone (DrugBank yok) 6. Ikisi de Arzu'nun cevabina bagli.
+
+09.12.2026 - API_SPEC bicimi
+- C:\projeler\DDI\API_SPEC.md (K3, v0.1) aciklamayi yol listesi olarak tanimliyor (path, relations, source,
+  explanation_status); arayuz (static/js/app.js) bunu bekliyor.
+- aciklama_283.py artik aciklama_283/cift_aciklama_api.json da uretiyor (3,8 MB).
+  Anahtar: kucuk DrugBank ID once, "DB00440|DB00541". Cift basina en fazla 5 yol:
+  ilac -> enzim/hedef/tasiyici -> ilac (en fazla 3), ilac -> gen -> ilac (en fazla 2),
+  ortak yolak yolu sadece bunlar yoksa (ilac -> gen -> yolak <- gen <- ilac, en fazla 2).
+  Iliski adlari DRKG'nin kendi adlari (DRUGBANK::enzyme, Hetionet::CbG, GNBR::E ...), relation_glossary.tsv'de.
+- Sonuc: 2.418 cift found, 25 not_found (15 Megestrol, 6 Medroxyprogesterone, 3 sadece ortak yan etki,
+  1 Vincristine+Megestrol).
+- API_SPEC'teki K2 acik sorulari (2 ve 3) bu bilgiyle cevaplanabilir.
