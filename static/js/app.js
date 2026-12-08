@@ -1,3 +1,135 @@
+
+function renderDRKG(p) {
+
+  const E = value => String(value ?? '').replace(
+    /[&<>"']/g,
+    char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]
+  );
+
+  const labels = {
+    shared_enzymes: 'Shared enzymes',
+    shared_targets: 'Shared targets',
+    shared_carriers: 'Shared carriers',
+    shared_genes: 'Shared genes',
+    shared_pathways: 'Shared pathways',
+    shared_side_effects: 'Shared side effects'
+  };
+
+  const statuses = {
+    available: 'All relation categories comparable',
+    partial: 'Partial graph coverage',
+    unavailable: 'Insufficient graph coverage'
+  };
+
+  const status = p.explanation_status || 'unavailable';
+  const ddi = p.known_ddi_record || {};
+  const relations = Array.isArray(p.explanation)
+    ? p.explanation : [];
+
+  let ddiText = 'DDI record availability unknown';
+
+  if (ddi.found === true) {
+    ddiText = 'Known DDI record found in DRKG';
+  } else if (ddi.status === 'record_not_found_in_subset') {
+    ddiText = 'No DDI record found in the available subset';
+  } else if (ddi.status === 'insufficient_data') {
+    ddiText = 'Insufficient data to check DDI records';
+  }
+
+  const statusClass = ['available', 'partial', 'unavailable']
+    .includes(status) ? status : 'unavailable';
+
+  const cards = relations.map(e => {
+    const label = labels[e.type] || e.type || 'Relation';
+
+    const count = Number.isInteger(e.shared_count)
+      ? e.shared_count : 0;
+
+    const items = Array.isArray(e.items)
+      ? e.items : [];
+
+    const insufficient = e.status === 'insufficient_data';
+
+    const displayCount = insufficient ? 'N/A' : count;
+
+    let relationText = 'Relation status unknown';
+
+    if (insufficient) {
+      relationText = 'Insufficient data for comparison';
+    } else if (e.status === 'shared_relations_found') {
+      relationText = 'Shared associations found';
+    } else if (e.status === 'no_shared_relation_in_graph') {
+      relationText = 'No shared association in this graph';
+    }
+
+    const details = items.length ? `
+      <details class="kg-details">
+        <summary>View ${items.length} records</summary>
+        <ul>
+          ${items.map(item => `
+            <li>
+              ${E(String(item.name || item.id || 'Unknown'))}
+              ${item.name && item.id && item.name !== item.id
+                ? `<small>${E(String(item.id))}</small>`
+                : ''}
+            </li>
+          `).join('')}
+        </ul>
+        ${count > items.length
+          ? `<p class="nt">Showing ${items.length} of ${count} records.</p>`
+          : ''}
+      </details>` : '';
+
+    return `
+      <div class="kg-relation-card">
+        <div class="kg-relation-label">${E(label)}</div>
+        <div class="kg-relation-count">${displayCount}</div>
+        <p class="kg-relation-status">${E(relationText)}</p>
+        ${details}
+      </div>`;
+  }).join('');
+
+  return `
+    <section class="kg-panel">
+      <div class="kg-panel-header">
+        <h4>Biological associations - DRKG</h4>
+        <span class="kg-status kg-${statusClass}">
+          ${E(statuses[status] || status)}
+        </span>
+      </div>
+
+      <div class="kg-ddi-record">
+        <b>${E(ddiText)}</b>
+        ${ddi.source
+          ? `<p class="nt">Source: ${E(String(ddi.source))}</p>`
+          : ''}
+      </div>
+
+      ${cards
+        ? `<div class="kg-grid">${cards}</div>`
+        : '<p class="nt">No biological association details available.</p>'}
+
+      ${p.explanation_reason
+        ? `<p class="nt">Status detail: ${E(String(p.explanation_reason))}</p>`
+        : ''}
+
+      <p class="kg-disclaimer">
+        These are post-hoc graph associations, not an explanation
+        of the model's internal reasoning. Shared associations
+        do not establish a causal interaction mechanism.
+        Missing graph records do not establish safety.
+        For research use only.
+      </p>
+    </section>`;
+}
+
+
 // MOCK = true: sahte veriyle çalışır. Gerçek API hazır olunca false yapın (bkz. API_SPEC.md).
 (() => {
 const MOCK = false, P = document.body.dataset.page;
@@ -85,8 +217,12 @@ const card = p => {
 
   if (p.status === 'no_data') {
     return heading +
-      '<p><b>Veri bulunamadi</b></p>' +
-      '<p>Bu durum dusuk risk anlamina gelmez.</p>' +
+      '<p><b>Model prediction unavailable</b></p>' +
+      '<p>No indexed model prediction exists for this drug pair.</p>' +
+      '<p>Clinical risk: Not determined</p>' +
+      '<p class="nt">Missing predictions do not establish safety.</p>' +
+      '<p class="nt">DRKG information below is independent of the model prediction.</p>' +
+      renderDRKG(p) +
       '</article>';
   }
 
@@ -121,17 +257,7 @@ const card = p => {
       </table>
     </div>`;
 
-  const explanations = Array.isArray(p.explanation)
-    ? p.explanation : [];
-
-  const kg = explanations.length
-    ? explanations.map(e =>
-        `<p>${(e.path || []).map(n =>
-          E(n.name)).join(' &rarr; ')}</p>
-         <p class="nt">Source: ${E(e.source || '')}</p>`
-      ).join('')
-    : '<p class="nt">Knowledge Graph explanation: ' +
-      E(p.explanation_status || 'unavailable') + '</p>';
+  const kg = renderDRKG(p);
 
   return heading + `
     <p><b>Prediction completed</b></p>
@@ -157,7 +283,7 @@ const card = p => {
       ${effectTable(effects)}
     </details>
 
-    <h4>Biological explanation</h4>
+
     ${kg}
 
     <p class="nt">

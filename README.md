@@ -1,97 +1,177 @@
-# İlaç Etkileşimi Tahmini (Django)
+# Cancer DDI Prediction
 
-Kanser tedavisinde ilaç-ilaç etkileşimlerini bilgi grafikleri ve yapay zekâ ile tahmin eden web sitesi ve API. Tek Django projesinde hem web sayfaları hem REST API bulunur.
+AI-Based Prediction of Drug-Drug Interactions
+in Cancer Treatment Using Knowledge Graphs.
 
-API sözleşmesi: `API_SPEC.md`.
+## Project Overview
 
-## Gereksinimler
+This research prototype integrates a trained SumGNN
+multi-label prediction model, a FastAPI inference service,
+a DRKG-based explanation component and a Django web interface.
 
-- Python 3.10 veya üzeri
-- Git
+## Architecture
 
-## Kurulum
+Browser -> Django (8000) -> FastAPI (8003)
 
-Projeyi indirdikten sonra proje klasöründe şu adımları sırasıyla çalıştırın.
+FastAPI combines:
 
-**1. Sanal ortam oluşturun ve etkinleştirin**
+- Clean SumGNN prediction engine
+- Drug identity mapping
+- Indexed drug pair lookup
+- Post-hoc DRKG biological associations
 
-macOS / Linux:
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
+DRKG explanations are not inputs to the trained model.
 
-Windows (PowerShell):
-```powershell
-python -m venv venv
-venv\Scripts\Activate.ps1
-```
+## Final Model
 
-Windows (Komut İstemi):
-```bat
-python -m venv venv
-venv\Scripts\activate.bat
-```
+- Model: CancerDDI_Clean_20_epoch_dropout_fixed
+- Device: CPU
+- Training seed: 42
+- Training epochs: 20
+- Selected checkpoint: Epoch 3
+- Selection metric: Validation Micro PR-AUC
+- Model-supported drugs: 286
+- API-accessible drugs: 283
+- Indexed drug pairs: 2443
+- Side effect labels: 100
+- Training pairs: 1732
+- Validation pairs: 353
+- Test pairs: 358
 
-**2. Bağımlılıkları kurun**
-```bash
-pip install -r requirements.txt
-```
+## Test Performance
 
-**3. Veri tabanını hazırlayın**
-```bash
-python manage.py migrate
-```
+| Metric | Logistic Regression | Previous SumGNN | Final SumGNN |
+|---|---:|---:|---:|
+| Micro F1 | 0.713078 | 0.742017 | 0.745978 |
+| Macro F1 | 0.694247 | 0.721415 | 0.726057 |
+| Micro PR-AUC | 0.766905 | 0.813294 | 0.827176 |
+| Macro PR-AUC | 0.746758 | 0.791406 | 0.806899 |
+| Macro ROC-AUC | 0.758394 | 0.796118 | 0.798358 |
 
-**4. Sunucuyu çalıştırın**
-```bash
-python manage.py runserver
-```
+The previous SumGNN result is historical.
+Its training graph contained identified held-out pair edges.
 
-Tarayıcıda şu adresleri açın:
+The final training graph excludes these held-out pair edges.
+The final audit verified 2443 runtime subgraphs.
 
-| Adres | Beklenen |
-|---|---|
-| http://127.0.0.1:8000/ | Ana sayfa |
-| http://127.0.0.1:8000/analiz/ | İlaç analizi sayfası (taslak) |
-| http://127.0.0.1:8000/api/health/ | `{"status": "ok", "api_version": "v0.1"}` |
+- Removed graph rows: 290
+- Remaining target edges: 0
+- Remaining identified held-out edges: 0
 
-Sunucuyu durdurmak için terminalde `Ctrl+C` tuşlarına basın.
+The original training seed was not confirmed.
+Performance differences cannot be attributed solely
+to graph cleaning. Statistical significance has not
+been established.
 
-## Testler
+## Installation
 
-```bash
-python manage.py test
-```
+The Django application and SumGNN model service
+require separate Python environments.
 
-## Proje yapısı
+The model service uses the legacy Python 3.8.10
+runtime documented in its delivery package.
 
-```
-ddi_project/      Django proje ayarları (settings.py, urls.py)
-core/             Genel sayfalar (ana sayfa)
-analysis/         İlaç analizi sayfası ve API (api_urls.py)
-templates/        HTML şablonları (base.html, core/, analysis/)
-static/           CSS ve diğer statik dosyalar
-requirements.txt  Python bağımlılıkları
-```
+For Django, use a Python version compatible with
+the repository requirements.txt.
 
-## Ayarlar
+### Django Environment
 
-Geliştirme için varsayılan değerler yeterlidir. Gerçek bir sunucuya yüklerken şu ortam değişkenlerini tanımlayın:
+    python -m venv .venv
+    .venv\Scripts\python.exe -m pip install -r requirements.txt
+    .venv\Scripts\python.exe manage.py migrate
+    .venv\Scripts\python.exe manage.py check
 
-| Değişken | Anlamı |
-|---|---|
-| `DJANGO_SECRET_KEY` | Gizli anahtar. Kod deposuna yazmayın. |
-| `DJANGO_DEBUG` | Üretimde `0` yapın. |
+### Start the Final Model Service
 
-## Çalışma kuralları
+From the extracted final model delivery directory,
+using its configured Python 3.8 environment:
 
-- `venv/` ve `db.sqlite3` Git'e eklenmez (`.gitignore`).
-- Yeni bir paket kurduktan sonra `pip freeze > requirements.txt` ile listeyi güncelleyin.
-- API alanlarında değişiklik gerekirse önce `API_SPEC.md` güncellenir ve ekibe haber verilir.
+    python -m uvicorn api.main:app --app-dir .\SumGNN --host 127.0.0.1 --port 8003
 
-## Yapılacaklar
+Keep the model service running.
 
-- [ ] `GET /api/drugs/` (ilaç arama)
-- [ ] `POST /api/predict/` (tahmin)
-- [ ] İlaç analizi ve sonuç ekranları
+### Start Django
+
+From the Django repository in PowerShell:
+
+    $env:SUMGNN_API_URL = "http://127.0.0.1:8003"
+    .venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000 --noreload
+
+Open:
+
+http://127.0.0.1:8000/
+
+### Verify Model Connection
+
+    Invoke-RestMethod http://127.0.0.1:8000/api/model-info/
+
+Expected model version:
+
+    CancerDDI_Clean_20_epoch_dropout_fixed
+
+## API
+
+- GET /api/health/
+- GET /api/model-info/
+- GET /api/drugs/?q=mercap
+- POST /api/predict/
+
+See API_IMPLEMENTATION_V02.md for the implemented
+runtime behavior.
+
+API_SPEC.md preserves the original team draft.
+Final contract approval remains a team decision.
+
+## Prediction Behavior
+
+- Supports 2-10 distinct DrugBank identifiers.
+- Evaluates unordered pairwise combinations.
+- Returns 100 side effect scores for supported pairs.
+- Scores are uncalibrated model outputs.
+- Clinical probability remains null.
+- Clinical risk remains unknown.
+- Unsupported pairs return no_data.
+
+DRKG explanation availability is independent
+of model prediction availability.
+
+## Delivery
+
+The Django source code is maintained separately
+from the model checkpoint, LMDB cache and datasets.
+
+The final model package must contain matching
+checkpoint, training graph and subgraph cache files.
+
+The K2 prediction delivery contains 2443 drug pairs
+and 244300 side effect scores.
+
+## Verification Status
+
+- Final model evaluation: PASS
+- Identified held-out edge audit: PASS
+- Final API acceptance: PASS
+- K2 prediction export: PASS
+- K2 ZIP integrity: PASS
+- Django final model connection: PASS
+- Final browser prediction: User confirmed
+
+## Limitations
+
+- DrugBank mappings remain provisional.
+- Three model-supported drugs lack DrugBank mappings.
+- 191 indexed pairs lack complete DrugBank mapping.
+- DRKG biological coverage is limited.
+- Predictions are restricted to indexed drug pairs.
+- Higher-order interactions are not modeled.
+- Scores are not calibrated clinical probabilities.
+- No clinical risk thresholds have been established.
+- Missing predictions do not imply safety.
+- DRKG associations do not establish clinical causality.
+- The graph audit does not exclude every possible
+  leakage mechanism.
+- Independent clean-machine installation is unverified.
+- Data and model redistribution permissions are pending.
+- Final team merge and contract approval are pending.
+
+Research use only. Clinical validation has not been performed.

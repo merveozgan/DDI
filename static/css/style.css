@@ -34,3 +34,140 @@ h1{margin:0;font-size:32px;line-height:1.2;color:var(--bd)}h2{margin:0;font-size
 details{background:#fff;border:1px solid var(--ln);border-radius:8px;padding:12px 16px}summary{font-weight:600;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.pb i{animation:none;width:100%}}
 @media(max-width:600px){h1{font-size:26px}.hd{padding:12px 16px}}
+
+
+/* DRKG EXPLANATION PANEL */
+
+.kg-panel {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid #dce3eb;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #243247;
+}
+
+.kg-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kg-panel-header h4 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.kg-status {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kg-available {
+  background: #e5f3eb;
+  color: #24633e;
+}
+
+.kg-partial {
+  background: #fff3dc;
+  color: #805a13;
+}
+
+.kg-unavailable {
+  background: #e9edf2;
+  color: #526174;
+}
+
+.kg-ddi-record {
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.kg-ddi-record p {
+  margin: 5px 0 0;
+}
+
+.kg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kg-relation-card {
+  min-width: 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #dce3eb;
+  border-radius: 10px;
+}
+
+.kg-relation-label {
+  font-size: 13px;
+  color: #526174;
+  font-weight: 600;
+}
+
+.kg-relation-count {
+  margin: 6px 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #24558a;
+}
+
+.kg-relation-status {
+  font-size: 12px;
+  color: #526174;
+  margin: 5px 0;
+}
+
+.kg-details {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.kg-details summary {
+  cursor: pointer;
+  color: #24558a;
+}
+
+.kg-details ul {
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+
+.kg-details li {
+  margin: 6px 0;
+}
+
+.kg-details small {
+  display: block;
+  color: #526174;
+}
+
+.kg-disclaimer {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #dce3eb;
+  font-size: 12px;
+  color: #526174;
+}
+
+@media (max-width: 760px) {
+  .kg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .kg-grid {
+    grid-template-columns: 1fr;
+  }
+}
