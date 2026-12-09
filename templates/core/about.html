@@ -1,11 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}Hakkında · OncoDDI{% endblock %}
+{% block title %}About · DDI Platform{% endblock %}
+{% block heading %}About{% endblock %}
 {% block page %}about{% endblock %}
 {% block content %}
-<h1>Hakkında</h1>
-<div class="cd"><h2>Amaç</h2><p>Kanser hastaları çoğu zaman birden fazla ilacı birlikte kullanır. OncoDDI, bu ilaçlar arasındaki olası etkileşimleri tahmin eden, risk düzeyini gösteren ve olası biyolojik gerekçeyi açıklayan bir karar destek prototipidir.</p></div>
-<div class="cd"><h2>Çalışma mantığı</h2><p>İlaç, gen, protein ve yolak ilişkileri bir bilgi grafiğinde tutulur. Bir graf sinir ağı (GNN) modeli ilaç çiftleri için etkileşim skoru üretir; grafikteki ilişkiler olası biyolojik açıklama olarak gösterilir.</p></div>
-<div class="cd"><h2>Sınırlılıklar</h2><p>Sistem ilaç çiftlerini ikili olarak değerlendirir; üç veya daha fazla ilacın ortak etkisini modellemez. Tahmin skoru klinik risk olasılığı değildir.</p></div>
-<div class="cd"><h2>Teknolojiler ve veri</h2><p>Django, Django REST Framework, PyTorch. Veri kaynakları (erişim koşullarına bağlı): DRKG, DrugBank, TWOSIDES, KEGG.</p></div>
-<p class="nt">Hasan Kalyoncu Üniversitesi · FE401 Çok Disiplinli Entegre Proje</p>
+<div class="cd"><h2>Purpose</h2><p>Cancer patients often take several drugs at once. DDI Platform is a decision-support prototype that estimates possible interactions between drugs, shows the model output, and presents possible biological explanations.</p></div>
+<div class="cd"><h2>How it works</h2><p>Drug, gene, protein and pathway relationships are stored in a knowledge graph. A graph neural network scores each drug pair; related graph paths are shown as possible biological links.</p></div>
+<div class="cd"><h2>Limitations</h2><p>Drugs are evaluated in pairs; the combined effect of three or more drugs is not modeled. Model scores are not calibrated clinical probabilities.</p></div>
+<h2>FAQ</h2>
+<details><summary>How do I run an analysis?</summary><p>Log in, open New analysis, search and add at least 2 drugs (up to 10), then start the analysis.</p></details>
+<details><summary>What does "no result" mean?</summary><p>There was not enough data for that pair. It does not mean low risk.</p></details>
+<details><summary>Where is my history stored?</summary><p>Analyses are saved to your account and are visible only to you.</p></details>
+<p class="nt">Hasan Kalyoncu University · FE401 Multidisciplinary Integrated Project</p>
 {% endblock %}

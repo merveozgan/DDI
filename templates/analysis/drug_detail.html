@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
-{% block title %}İlaç detayı · OncoDDI{% endblock %}
+{% block title %}Drug details · DDI Platform{% endblock %}
+{% block heading %}Drug details{% endblock %}
 {% block page %}detail{% endblock %}
 {% block attrs %}data-drug="{{ drug_id }}"{% endblock %}
 {% block content %}
 <div id="out" class="cd"></div><p id="msg" class="nt" role="status"></p>
-<a href="{% url 'analysis:drugs' %}">← İlaç listesine dön</a>
+<a href="{% url 'analysis:drugs' %}">← Back to drugs</a>
 {% endblock %}

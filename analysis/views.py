@@ -2,35 +2,47 @@ import logging
 import re
 
 from django.conf import settings
+from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import render
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.exceptions import ParseError
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from .models import Drug
+from .models import Analysis, Drug
 from .predictor import ModelUnavailable, get_predictor
 
 logger = logging.getLogger(__name__)
 ID_RE = re.compile(r'^DB\d{5}$')
-NOTE = 'Sonuçlar ikili etkileşimlerden türetilmiştir; üç veya daha fazla ilacın ortak etkisini modellemez.'
+NOTE = 'Results are derived from pairwise interactions; the combined effect of three or more drugs is not modeled.'
 
 
+# --- Sayfalar ---
 def drugs(request):
     return render(request, 'analysis/drugs.html')
+
 
 def drug_detail(request, drug_id):
     return render(request, 'analysis/drug_detail.html', {'drug_id': drug_id})
 
+
+@login_required
 def analysis_page(request):
     return render(request, 'analysis/analysis.html')
 
+
+@login_required
 def results(request):
     return render(request, 'analysis/results.html')
 
+
+@login_required
 def history(request):
     return render(request, 'analysis/history.html')
 
+
+# --- API (API_SPEC.md) ---
 def err(code, message, status, details=None):
     error = {'code': code, 'message': message}
     if details:
@@ -45,7 +57,7 @@ def drug_dict(d):
 
 @api_view(['GET'])
 def health(request):
-    """Sunucu ve REST Framework ayarlarinin calistigini dogrular."""
+    """Sunucu ve REST Framework ayarlarının çalıştığını doğrular."""
     return Response({'status': 'ok', 'api_version': 'v0.1'})
 
 
@@ -100,3 +112,23 @@ def predict(request):
         return err('ANALYSIS_FAILED', 'Analiz tamamlanamadı.', 500)
     return Response({'api_version': 'v0.1', 'model_version': predictor.model_version,
                      'graph_version': predictor.graph_version, 'note': NOTE, 'pairs': pairs})
+
+
+@api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
+def history_list(request):
+    if request.method == 'POST':
+        data = request.data
+        if not isinstance(data, dict) or not isinstance(data.get('pairs'), list):
+            return err('INVALID_REQUEST', 'Result must contain a "pairs" list.', 400)
+        item = Analysis.objects.create(user=request.user, result=data)
+        return Response({'id': item.id}, status=201)
+    items = Analysis.objects.filter(user=request.user)[:50]
+    return Response({'results': [{'id': a.id, 'created_at': a.created_at.isoformat(), 'result': a.result} for a in items]})
+
+
+@api_view(['DELETE'])
+@permission_classes([IsAuthenticated])
+def history_delete(request, pk):
+    deleted, _ = Analysis.objects.filter(user=request.user, pk=pk).delete()
+    return Response(status=204) if deleted else err('NOT_FOUND', 'Analysis not found.', 404)

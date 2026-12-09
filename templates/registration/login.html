@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Log in · DDI Platform{% endblock %}
+{% block heading %}Log in{% endblock %}
+{% block page %}auth{% endblock %}
+{% block content %}
+<form method="post" class="cd fm">{% csrf_token %}
+  {{ form.as_p }}
+  <input type="hidden" name="next" value="{{ next }}">
+  <div class="rw"><button class="bt" type="submit">Log in</button><a href="{% url 'core:register' %}">Create an account</a></div>
+</form>
+{% endblock %}

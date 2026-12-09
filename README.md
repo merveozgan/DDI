@@ -96,18 +96,11 @@ Geliştirme için varsayılan değerler yeterlidir. Gerçek bir sunucuya yükler
 - [ ] `POST /api/predict/` (tahmin)
 - [ ] İlaç analizi ve sonuç ekranları
 
-## Sayfalar (2. hafta)
+## Sayfalar ve hesaplar
 
-| Adres | Sayfa |
-|---|---|
-| `/` | Ana sayfa |
-| `/ilaclar/` ve `/ilaclar/<DrugBank ID>/` | İlaç listesi ve ilaç detayı |
-| `/analiz/` | Etkileşim analizi (ilaç seçme, analiz başlatma) |
-| `/sonuclar/` | Analiz sonuçları |
-| `/gecmis/` | Analiz geçmişi |
-| `/hakkinda/`, `/yardim/` | Hakkında, Yardım / SSS |
+Arayüz İngilizcedir. Herkese açık: `/` (Dashboard), `/drugs/`, `/drugs/<DrugBank ID>/`, `/about/`, `/accounts/login/`, `/accounts/register/`. Giriş gerektiren: `/analysis/`, `/results/`, `/history/`. Her kullanıcı yalnızca kendi analiz geçmişini görür. Yeni tablolar için `python manage.py migrate` çalıştırın.
 
-Sayfalar Django API'sini kullanır. İlaçlar `analysis/migrations/0002_sample_drugs.py` ile yüklenen **örnek** ilaçlardır; tahmin sonuçları `MockPredictor`'dan gelir ve temsilidir, gerçek klinik bulgu değildir. Veri tabanını hazırlamak için `python manage.py migrate` yeterlidir. `static/js/app.js` başındaki `MOCK = true` yapılırsa sayfalar API'siz, tarayıcıda sahte veriyle çalışır (`/analiz/?mock=error` hata ekranını gösterir).
+İlaçlar örnek verilerdir; tahmin sonuçları `MockPredictor`'dan gelir ve gerçek klinik bulgu değildir.
 
 ## Backend / API
 

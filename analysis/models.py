@@ -15,3 +15,14 @@ class Drug(models.Model):
 
     def __str__(self):
         return f'{self.name} ({self.drug_id})'
+
+
+class Analysis(models.Model):
+    """Bir kullanıcının kaydedilmiş analiz sonucu."""
+
+    user = models.ForeignKey('auth.User', on_delete=models.CASCADE, related_name='analyses')
+    created_at = models.DateTimeField(auto_now_add=True)
+    result = models.JSONField()
+
+    class Meta:
+        ordering = ['-created_at']

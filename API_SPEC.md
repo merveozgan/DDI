@@ -200,3 +200,14 @@ Değişiklik kuralı: Sözleşmede değişiklik gerekirse `API_SPEC.md` güncell
 - `GET /api/drugs/`: `q` verilmezse tüm ilaçlar (en çok 200), `q` verilirse en az 2 karakter ve en çok 20 sonuç. Her kayıt: `drug_id`, `name`, `active_ingredient`, `drug_class`, `usage`.
 - `GET /api/drugs/<drug_id>/`: tek ilaç kaydı; yoksa 404 ve `UNKNOWN_DRUG`.
 - Tahmin edici `analysis/predictor.py` içindeki `MockPredictor`'dur; K1'in modeli aynı arayüzü uygulayınca `settings.PREDICTOR` değiştirilir.
+
+---
+
+## 11. v0.3 eklemeleri: kullanıcı hesapları ve geçmiş
+
+Analiz ve geçmiş sayfaları giriş gerektirir. Geçmiş, oturum açmış kullanıcının hesabına kaydedilir.
+
+- `POST /api/history/`: bir analiz sonucunu kaydeder (gövde: `pairs` listesi içeren sonuç nesnesi). 201 ve `{"id": ...}`.
+- `GET /api/history/`: kullanıcının son 50 analizi: `{"results": [{"id", "created_at", "result"}]}`.
+- `DELETE /api/history/<id>/`: analizi siler (204); başkasının veya olmayan kayıt için 404.
+- Oturum açılmamışsa üç uç nokta da 403 döner. `POST /api/predict/` herkese açık kalır.

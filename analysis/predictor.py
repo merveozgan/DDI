@@ -26,11 +26,11 @@ class MockPredictor:
                 path = [] if no_data or h % 5 == 0 else [{
                     'path': [
                         {'id': a, 'type': 'drug', 'name': names[a]},
-                        {'id': 'ORNEK', 'type': 'target', 'name': 'Örnek hedef'},
+                        {'id': 'SAMPLE', 'type': 'target', 'name': 'Sample target'},
                         {'id': b, 'type': 'drug', 'name': names[b]},
                     ],
-                    'relations': ['temsili', 'temsili'],
-                    'source': 'Örnek veri',
+                    'relations': ['sample', 'sample'],
+                    'source': 'Sample data',
                 }]
                 pairs.append({
                     'drug_a': a, 'drug_b': b,

@@ -1,26 +1,40 @@
 {% load static %}<!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}OncoDDI{% endblock %}</title>
+  <title>{% block title %}DDI Platform{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body data-page="{% block page %}{% endblock %}" {% block attrs %}{% endblock %}>
-  <a class="skip" href="#main">İçeriğe geç</a>
-  <header class="hd">
-    <a class="logo" href="{% url 'core:home' %}"><b>OncoDDI</b><span>AI-Powered Drug Interaction Analysis</span></a>
-    <nav aria-label="Ana menü">
-      <a href="{% url 'core:home' %}">Ana Sayfa</a>
-      <a href="{% url 'analysis:drugs' %}">İlaçlar</a>
-      <a href="{% url 'analysis:analysis' %}">Etkileşim Analizi</a>
-      <a href="{% url 'analysis:results' %}">Analiz Sonuçları</a>
-      <a href="{% url 'analysis:history' %}">Analiz Geçmişi</a>
-      <a href="{% url 'core:about' %}">Hakkında</a>
+<body data-page="{% block page %}{% endblock %}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}" {% block attrs %}{% endblock %}>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sb">
+    <a class="logo" href="{% url 'core:home' %}"><b>DDI Platform</b><span>Drug Interaction Analysis System</span></a>
+    <nav aria-label="Main menu">
+      <span class="mh">MENU</span>
+      <a href="{% url 'core:home' %}">Dashboard</a>
+      <a href="{% url 'analysis:drugs' %}">Drugs</a>
+      <a href="{% url 'analysis:analysis' %}">New analysis</a>
+      <a href="{% url 'analysis:history' %}">History</a>
+      <a href="{% url 'core:about' %}">About</a>
     </nav>
-  </header>
-  <main id="main" class="mn">{% block content %}{% endblock %}</main>
-  <footer class="ft">OncoDDI bir klinik karar destek prototipidir; sonuçlar hekim ve eczacı değerlendirmesinin yerini almaz. <a href="{% url 'core:help' %}">Yardım</a></footer>
+  </aside>
+  <div class="wr">
+    <header class="tb">
+      <span class="tt">{% block heading %}DDI Platform{% endblock %}</span>
+      <div class="ac">
+        {% if user.is_authenticated %}
+          <span class="nt">Signed in as <b>{{ user.username }}</b></span>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="bt b2 sm">Log out</button></form>
+        {% else %}
+          <a class="bt b2 sm" href="{% url 'login' %}">Log in</a>
+          <a class="bt sm" href="{% url 'core:register' %}">Register</a>
+        {% endif %}
+      </div>
+    </header>
+    <main id="main" class="mn">{% block content %}{% endblock %}</main>
+    <footer class="ft">Research prototype. Not for clinical decision-making; results do not replace physician or pharmacist judgment.</footer>
+  </div>
   <script src="{% static 'js/app.js' %}"></script>
 </body>
 </html>

@@ -106,7 +106,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'tr'
+LANGUAGE_CODE = 'en'
 
 TIME_ZONE = 'Europe/Istanbul'
 
@@ -139,3 +139,7 @@ MAILERS = {
 # Tahmin edici: K1'in modeli hazır olunca buraya modelin sınıf yolunu yazın (bkz. analysis/predictor.py)
 PREDICTOR = 'analysis.predictor.MockPredictor'
 MAX_DRUGS = 10
+
+LOGIN_URL = '/accounts/login/'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'

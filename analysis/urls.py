@@ -5,9 +5,9 @@ from . import views
 app_name = 'analysis'
 
 urlpatterns = [
-    path('ilaclar/', views.drugs, name='drugs'),
-    path('ilaclar/<str:drug_id>/', views.drug_detail, name='drug_detail'),
-    path('analiz/', views.analysis_page, name='analysis'),
-    path('sonuclar/', views.results, name='results'),
-    path('gecmis/', views.history, name='history'),
+    path('drugs/', views.drugs, name='drugs'),
+    path('drugs/<str:drug_id>/', views.drug_detail, name='drug_detail'),
+    path('analysis/', views.analysis_page, name='analysis'),
+    path('results/', views.results, name='results'),
+    path('history/', views.history, name='history'),
 ]
