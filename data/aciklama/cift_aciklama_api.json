@@ -6792,7 +6792,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB04572",
@@ -6910,7 +6910,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB04572",
@@ -25765,7 +25765,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01008",
@@ -25951,7 +25951,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01008",
@@ -26119,7 +26119,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01008",
@@ -26312,7 +26312,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01181",
@@ -27890,7 +27890,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01101",
@@ -30011,7 +30011,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01101",
@@ -30814,7 +30814,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01101",
@@ -31972,7 +31972,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01611",
@@ -32583,7 +32583,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01101",
@@ -33018,7 +33018,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01204",
@@ -36307,7 +36307,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01041",
@@ -36508,7 +36508,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00291",
@@ -38338,7 +38338,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01041",
@@ -38548,7 +38548,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00544",
@@ -38632,7 +38632,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01611",
@@ -53976,7 +53976,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB04572",
@@ -55250,7 +55250,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00531",
@@ -58686,7 +58686,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01611",
@@ -59744,7 +59744,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01204",
@@ -81852,7 +81852,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB04572",
@@ -82332,7 +82332,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00853",
@@ -82836,7 +82836,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00853",
@@ -83518,7 +83518,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00853",
@@ -83881,7 +83881,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01181",
@@ -91315,7 +91315,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00631",
@@ -106028,7 +106028,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "gene",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01181",
@@ -106112,7 +106112,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB04572",
@@ -106641,7 +106641,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01181",
@@ -108402,7 +108402,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01204",
@@ -112146,7 +112146,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01181",
@@ -120570,7 +120570,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01204",
@@ -120679,7 +120679,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB04572",
@@ -121408,7 +121408,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01204",
@@ -122014,7 +122014,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01204",
@@ -122098,7 +122098,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01204",
@@ -140200,7 +140200,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB04572",
@@ -144084,7 +144084,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB04572",
@@ -144639,7 +144639,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "gene",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01101",
@@ -148836,7 +148836,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "gene",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01041",
@@ -149340,7 +149340,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00531",
@@ -149868,7 +149868,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00631",
@@ -150002,7 +150002,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "gene",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00544",
@@ -150347,7 +150347,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00531",
@@ -155291,7 +155291,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01611",
@@ -157507,7 +157507,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01611",
@@ -160628,7 +160628,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "gene",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01181",
@@ -161300,7 +161300,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB00544",
@@ -161384,7 +161384,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01204",
@@ -164434,7 +164434,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01204",
@@ -168728,7 +168728,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01041",
@@ -173450,7 +173450,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01041",
@@ -173534,7 +173534,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB04572",
@@ -173652,7 +173652,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01008",
@@ -173804,7 +173804,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01204",
@@ -186162,7 +186162,7 @@
       {
        "id": "Gene::drugbank:BE0004796",
        "type": "target",
-       "name": "drugbank:BE0004796"
+       "name": "DNA"
       },
       {
        "id": "DB01041",

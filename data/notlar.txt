@@ -110,3 +110,13 @@ ACIK NOKTALAR
 - Sonuc: 2.418 cift found, 25 not_found (15 Megestrol, 6 Medroxyprogesterone, 3 sadece ortak yan etki,
   1 Vincristine+Megestrol).
 - API_SPEC'teki K2 acik sorulari (2 ve 3) bu bilgiyle cevaplanabilir.
+
+10.12.2026
+- Graf Semasi ve Veri Sozlugu guncellendi (model aciklama bolumleri, yeni dosyalar, cevaplanan sorular,
+  indirme tarihleri 27.10.2026). Eski halleri yedek_10_12/ klasorunde.
+- Danisman listesi 2: danisman_listesi_2.py -> danisman_listesi_2.xlsx. K1 modelinin TEST ciftlerinden 25 cift:
+  A 15 (model skoru yuksek + ortak enzim/hedef), B 5 (skor yuksek, enzim/hedef yok), C 5 (skor dusuk, enzim/hedef var).
+  Model skoru = 100 yan etki skorunun ortalamasi. Ayni ilac en fazla 3 kez. Satirlar karisik sirada.
+  Danisman sutunlari: aciklama_anlamli_mi, klinik_risk_tahmini (dusuk/orta/yuksek, risk etiketi icin girdi), danisman_notu.
+- Gene::drugbank:BE0004796 = DNA (hedefleyen ilaclar sisplatin, siklofosfamid, karmustin, dornaz alfa).
+  Danisman listesinde ve API dosyasinda (aciklama_283.py, 57 yol) "DNA" olarak adlandirildi. GitHub kopyasi henuz eski.

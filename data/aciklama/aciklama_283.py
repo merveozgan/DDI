@@ -39,6 +39,10 @@ eslesme = pd.read_csv(os.path.join(PAKET, "01_drug_mapping.csv"), dtype=str, enc
 for _, r in eslesme.dropna(subset=["drugbank_id"]).iterrows():
     isimler.setdefault("Compound::" + r["drugbank_id"], r["drug_name"])  # Hetionet'te yoksa Arzu'nun adi
 
+# DrugBank'in kendi hedef kimlikleri (Gene::drugbank:BE...) Hetionet'te adsiz.
+# BE0004796 = DNA: bu hedefi kullanan ilaclar sisplatin, siklofosfamid, karmustin, dornaz alfa (DRKG'de kontrol edildi).
+isimler["Gene::drugbank:BE0004796"] = "DNA"
+
 def ad(k):
     return isimler.get(k, k.split("::", 1)[-1])
 
