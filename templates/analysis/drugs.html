@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% block title %}İlaçlar · OncoDDI{% endblock %}
+{% block title %}Drugs · DDI Platform{% endblock %}
+{% block heading %}Drugs{% endblock %}
 {% block page %}drugs{% endblock %}
 {% block content %}
-<h1>İlaçlar</h1>
-<div><label class="lb" for="q">İlaç ara (ad, etken madde veya DrugBank kimliği)</label><input id="q" class="in" autocomplete="off"></div>
+<div><label class="lb" for="q">Search by drug name or DrugBank ID</label><input id="q" class="in" autocomplete="off"></div>
 <p id="n" class="nt" role="status"></p><p id="msg" class="nt" role="status"></p>
 <div id="list" class="gr"></div>
 <p class="nt">SumGNN drug catalog. DrugBank mappings are provisional.</p>

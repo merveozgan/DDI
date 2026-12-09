@@ -175,3 +175,94 @@ and 244300 side effect scores.
 - Final team merge and contract approval are pending.
 
 Research use only. Clinical validation has not been performed.
+
+
+## K3 Interface Integration
+
+The updated Django interface includes:
+
+- Sidebar navigation and dashboard
+- User registration and authentication
+- Account-specific analysis history
+- Drug detail pages
+- Analysis history deletion
+
+Prediction requests are forwarded to the real
+SumGNN FastAPI service on port 8003.
+
+The MockPredictor is not used by the integrated
+prediction endpoint.
+
+The Django Drug table is not the authoritative
+model drug catalog.
+
+### Additional API endpoints
+
+- GET /api/drugs/<drug_id>/
+- GET /api/history/
+- POST /api/history/
+- DELETE /api/history/<id>/
+
+Analysis, results and history pages require login.
+
+The integrated interface requires runtime testing.
+Database migrations, authentication, history and
+frontend acceptance tests are pending.
+
+## Final SumGNN Integration
+
+- Model: K2_Conservative_20Epoch_Seed42
+- Dataset: TWOSIDES and DRKG
+- Supported drugs: 283
+- Indexed pairs: 2443
+- Side effect labels: 100
+- Input: 2-10 distinct drugs
+- Micro AUPRC: 0.813839
+- Macro AUPRC: 0.793476
+- Macro AUROC: 0.792826
+- Micro F1: 0.739595
+- Macro F1: 0.715835
+- Django tests: 19/19 PASS
+- Delivery package test: PASS
+
+### Multi-drug API
+
+POST /api/multidrug/
+
+Overall score is the mean of successful pair maximum scores.
+
+LOW: below 0.40
+MEDIUM: 0.40 to below 0.70
+HIGH: 0.70 to 1.00
+NO DATA: prediction unavailable.
+
+### Installation
+
+Model Python: 3.8.10
+PyTorch: 1.7.1
+DGL: 0.6.1
+HTTPX: 0.27.2
+
+Use the supplied requirements.lock.txt.
+Restore LMDB according to MANIFEST.json.
+
+From K2_Training/SumGNN_K2:
+
+    python -m uvicorn api.multidrug_api:app --host 127.0.0.1 --port 8003
+
+From DDI using its separate Python environment:
+
+    python manage.py migrate
+    python manage.py runserver 127.0.0.1:8000
+
+Set DGLBACKEND=pytorch for the model.
+Set SUMGNN_API_URL=http://127.0.0.1:8003 for Django.
+
+### Limitations
+
+Scores are not clinical probabilities.
+Multi-drug analysis aggregates pairwise predictions.
+Missing predictions do not indicate safety.
+Graph associations do not establish clinical causality.
+Fresh dependency installation remains unverified.
+Research and educational use only.

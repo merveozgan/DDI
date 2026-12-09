@@ -1,18 +1,25 @@
 {% extends 'base.html' %}
+{% block heading %}Dashboard{% endblock %}
 {% block page %}home{% endblock %}
 {% block content %}
 <section class="hero">
-  <h1>Kanser tedavisinde ilaç etkileşimlerini birlikte değerlendirin</h1>
-  <p>Select multiple drugs to view pairwise SumGNN side effect scores.</p>
-  <div class="rw"><a class="bt" href="{% url 'analysis:analysis' %}">Yeni analiz başlat</a><a class="bt b2" href="{% url 'analysis:drugs' %}">İlaç veri tabanına git</a></div>
+  <h1>Welcome</h1>
+  <p>Explore pairwise drug interaction predictions and DRKG biological associations in cancer treatment.</p>
 </section>
-<h2>Nasıl çalışır</h2>
 <div class="gr">
-  <div class="cd"><h3>1. İlaçları seçin</h3><p>Arama kutusuyla 2 ile 10 ilaç ekleyin.</p></div>
-  <div class="cd"><h3>2. Analizi başlatın</h3><p>Tüm ilaç çiftleri ikili olarak değerlendirilir.</p></div>
-  <div class="cd"><h3>3. Sonucu inceleyin</h3><p>View model scores, prediction status and available biological explanations.</p></div>
+  <div class="cd stat"><span class="nt">Model-accessible drugs</span><b id="st-drugs">…</b><span class="nt">Live count from the SumGNN API</span></div>
+  <div class="cd stat"><span class="nt">Your analyses</span><b id="st-an">…</b><span class="nt">{% if user.is_authenticated %}Saved to your account{% else %}Log in to see your analyses{% endif %}</span></div>
 </div>
-<h2>Son analizler</h2>
+<section class="cd">
+  <h2>Quick-start analysis</h2>
+  <p>Select the drugs you want to evaluate together.</p>
+  <label class="lb" for="q">Search drugs</label>
+  <input id="q" class="in" autocomplete="off" placeholder="Search drugs...">
+  <ul id="sg" class="sg"></ul>
+  <p id="msg" class="nt" role="status"></p>
+  <div class="rw"><a class="bt" href="{% url 'analysis:analysis' %}">Start analysis</a></div>
+</section>
+<h2>Recent analyses</h2>
 <div id="recent" class="gr"></div>
 <p class="warn">Research prototype only. Not for clinical decision-making.</p>
 {% endblock %}

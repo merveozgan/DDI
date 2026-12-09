@@ -1,4 +1,4 @@
-﻿import os
+import os
 import json
 
 from urllib.request import Request, urlopen
@@ -8,7 +8,7 @@ from urllib.error import HTTPError, URLError
 
 BASE_URL = os.environ.get(
     "SUMGNN_API_URL",
-    "http://127.0.0.1:8001"
+    "http://127.0.0.1:8003"
 ).rstrip("/")
 
 TIMEOUT = 15
@@ -24,7 +24,9 @@ def api_error(code, message, status):
     }, status
 
 
-def call_api(path, method="GET", payload=None):
+def call_api(
+    path, method="GET", payload=None, timeout=TIMEOUT
+):
 
     data = None
 
@@ -42,7 +44,7 @@ def call_api(path, method="GET", payload=None):
     )
 
     try:
-        with urlopen(request, timeout=TIMEOUT) as response:
+        with urlopen(request, timeout=timeout) as response:
             result = json.loads(
                 response.read().decode("utf-8")
             )
@@ -96,3 +98,12 @@ def get_model_health():
 
 def get_model_info():
     return call_api("/api/model-info/")
+
+
+def predict_multidrug(payload):
+    return call_api(
+        "/api/multidrug/",
+        method="POST",
+        payload=payload,
+        timeout=120
+    )
