@@ -1,0 +1,42 @@
+YENİ KEMOTERAPİ İLAÇLARI - K1 (Arzu) İÇİN EĞİTİM PAKETİ
+Hazırlayan: K2 (İbrahim), 13.12.2026
+
+ÖZET
+- 76 yeni kemoterapi ilacı (ATC L01). Model 286 ilaçtan 362 ilaca çıkar.
+- 5.198 yeni çift. Toplam 2.443 + 5.198 = 7.641 çift.
+- Yan etki etiketleri aynı: mevcut 100 MedDRA etiketi, aynı sırada.
+
+DOSYALAR
+01_yeni_ilaclar_76.csv      DrugBank, RxNorm, PubChem CID, SMILES, InChIKey, gen ve çift sayısı
+02_yeni_ciftler.csv         ilac_1 her zaman yeni ilaçtır. ilac_2_sumgnn_id boşsa ilac_2 de yenidir.
+03_yeni_cift_etiketleri.csv 100 sütunluk 0/1 etiketler (Supplementary_observed_labels biçiminde)
+graf/                       Genişletilmiş graf: mevcut 277 bağlantılı ilaç + 76 yeni ilaç. Eski graf dosyalarının YERİNE geçer.
+                            ilaç-gen 31.027, gen-gen 512.360, gen-yolak 43.347 (toplam 586.734; eskisi 346.191)
+girdi/                      Kullanılan K1 dosyaları ve PubChem kontrol tablosu
+yeni_ilaclar_paketi.py      Paketi üreten kod
+
+KURALLAR VE KONTROL
+- Kurallar K1'in nihai paketiyle aynı. Aynı yöntem mevcut grafı birebir, mevcut 2.443 çiftin etiketlerini birebir üretti.
+- Grafta ilaç-ilaç ve ilaç-yan etki kenarı yok (veri sızıntısı önlemi).
+- Etiket: TWOSIDES'ta çift + yan etki satırı varsa 1, yoksa 0.
+
+K1'İN YAPMASI GEREKENLER
+1. Yeni ilaçlara düğüm numarası ver. Şu an 0-603 ilaç, sonrası gen; numaralar kayacağı için node_mapping yeniden kurulmalı.
+2. SMILES'tan 1024 bitlik Morgan özelliği üret (id2drug_feat). Mevcut ilaçlarla AYNI yarıçap ve ayar kullanılmalı.
+   sumgnn_engine.py içindeki sabit (604, 1024) kontrolü de değişmeli.
+3. Alt grafları (LMDB) yeniden çıkar ve modeli baştan eğit. Graf yaklaşık 1,7 kat, çift sayısı 3,1 kat büyüdü.
+4. Mevcut train/validation/test bölümünü değiştirme. Yeni çiftler için öneri: onerilen_bolum (3.639 / 780 / 779, tohum 42).
+   Sonucu eski 358 test çiftinde ayrıca raporla; yalnızca o sayı önceki modelle karşılaştırılabilir.
+
+DİKKAT
+- Sisplatin, karboplatin, oksaliplatin: metal içerdikleri için parmak izleri zayıf olabilir, SMILES gösterimi kontrol edilmeli.
+- 5'ten az geni olanlar: bendamustin, bleomisin, pentostatin, mekloretamin, aklarubisin, pipobroman. Açıklamaları zayıf olur.
+- 61 yeni çiftte diğer ilacın (ör. Vincristine) K1 tablosunda DrugBank kimliği yok.
+- Kimlik eşlemeleri otomatik (RxNav, ad) ve PubChem ile karşılaştırıldı; eczacı onayı yok.
+
+PAKETTE OLMAYANLAR
+- 17 antikor/protein ilacı (SMILES yok): rituximab, bevacizumab, cetuximab, trastuzumab, panitumumab, ipilimumab, asparaginase,
+  pertuzumab, gemtuzumab ozogamicin, ofatumumab, obinutuzumab, pegaspargase, brentuximab vedotin, pembrolizumab, nivolumab,
+  ramucirumab, denileukin diftitox
+- Ceritinib: model ilaçlarıyla etiketli çifti yok.
+- Aflibercept, pirarubicin, treosulfan, eflornithine: DrugBank kimliği veya DRKG gen bağlantısı yok.
