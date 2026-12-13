@@ -376,7 +376,9 @@ function multiGraph(r) {
     const a = positions.get(e.source);
     const b = positions.get(e.target);
 
-    const label = e.semantic || e.relation || 'association';
+    const label = String(
+      e.semantic || e.relation || 'association'
+    ).replaceAll('_', ' ');
 
     const color = /inhibit|antagon|block/i.test(label)
       ? '#b91c1c'
@@ -389,7 +391,10 @@ function multiGraph(r) {
       x2="${b.x}" y2="${b.y}"
       stroke="${color}"
       stroke-width="1.6">
-      <title>${E(label)} | ${E(e.relation || '')}</title>
+      <title>${E(nodeMap.get(e.source)?.name || e.source)}
+      | ${E(label)} |
+      ${E(nodeMap.get(e.target)?.name || e.target)}
+      | ${E(e.relation || '')}</title>
     </line>`;
   }).join('');
 
@@ -428,7 +433,7 @@ function multiGraph(r) {
     nodeMap.get(id)?.name || id;
 
   return `
-    <h4>Biological mechanism graph</h4>
+    <h4>Joint biological association graph</h4>
 
     <div style="overflow-x:auto">
       <svg viewBox="0 0 ${width} ${height}"
@@ -443,14 +448,20 @@ function multiGraph(r) {
       Purple: pathways.
       Red links: inhibition-related associations.
       Green links: activation-related associations.
-      Hover over a link to see its relation.
+      Grey links: other biological associations.
+      Hover over a link to see the connected entities
+      and the original relation type.
+      Hover over a node to see its full name.
     </p>
 
     <p class="nt">
       Overview: ${positions.size} of ${nodes.length} nodes,
       ${visibleEdges.length} of ${edges.length} links.
-      Links represent biological associations,
-      not proven clinical causal effects.
+      The overview displays a selected subset of
+      the biological graph. All links are available below.
+      Connections do not establish causal direction,
+      clinical effects or explanations of individual
+      predicted side-effect scores.
     </p>
 
     <details>
@@ -458,7 +469,7 @@ function multiGraph(r) {
       <ul>
         ${edges.map(e => `<li>
           ${E(nodeName(e.source))}
-          &mdash; ${E(e.semantic || e.relation)}
+          &mdash; ${E(String(e.semantic || e.relation || 'association').replaceAll('_', ' '))}
           &mdash; ${E(nodeName(e.target))}
           <small>(${E(e.relation || '')})</small>
         </li>`).join('')}
@@ -494,8 +505,8 @@ function multiMechanisms(r) {
       : '#475569';
 
   const relationLabel = role => ({
-    inhibition: 'Inhibits',
-    activation: 'Activates',
+    inhibition: 'Inhibitor association',
+    activation: 'Activator association',
     agonism: 'Agonist association',
     antagonism: 'Antagonist association',
     binding: 'Binding association',
@@ -571,7 +582,9 @@ function multiMechanisms(r) {
       </div>
 
       <p class="nt">
-        Knowledge graph associations
+        Knowledge graph associations.
+        Diagram arrows indicate displayed relationship
+        roles, not proven causal effects.
       </p>
     </div>`;
 
@@ -713,7 +726,7 @@ function multiMechanisms(r) {
   };
 
   return `
-    <h4>Biological mechanism candidates</h4>
+    <h4>Potential biological mechanism candidates</h4>
 
     <p>
       ${mechanisms.length} biological mechanism
@@ -875,10 +888,10 @@ function overallLevelBadge(level) {
   const color = scoreColor(level);
 
   const label = ({
-    low: 'LOW',
-    medium: 'MEDIUM',
-    high: 'HIGH',
-    no_data: 'NO DATA'
+    low: 'LOW MODEL ALERT',
+    medium: 'MODERATE MODEL ALERT',
+    high: 'HIGH MODEL ALERT',
+    no_data: 'INSUFFICIENT DATA'
   })[level] || 'UNAVAILABLE';
 
   return `<span style="
@@ -920,6 +933,13 @@ function overallScorePanel(r) {
 
   const hasScore = displayScore(score) !== 'N/A';
 
+  const alertMessage = ({
+    low: 'Low overall model score. This does not establish that the selected drugs are safe.',
+    medium: 'Moderate overall model score. Potential side-effect associations warrant further review.',
+    high: 'High overall model score. High-scoring potential side-effect associations detected. Further clinical review recommended.',
+    no_data: 'Insufficient model predictions. No safety or clinical risk conclusion can be made.'
+  })[level] || 'Model alert unavailable.';
+
   return `
     <section style="
       border:1px solid #e2e8f0;
@@ -929,7 +949,7 @@ function overallScorePanel(r) {
     ">
 
       <p class="nt" style="font-weight:700">
-        OVERALL INTERACTION SCORE
+        MODEL-BASED INTERACTION ALERT
       </p>
 
       <div class="rw" style="
@@ -945,6 +965,22 @@ function overallScorePanel(r) {
 
         ${overallLevelBadge(level)}
 
+      </div>
+
+      <div style="
+        margin:16px 0;
+        padding:12px;
+        border:1px solid ${color}55;
+        border-left:4px solid ${color};
+        border-radius:8px;
+        color:#334155
+      " role="status">
+        <strong style="color:${color}">
+          Model-based assessment
+        </strong>
+        <p style="margin:6px 0 0">
+          ${E(alertMessage)}
+        </p>
       </div>
 
       ${hasScore ? `
@@ -999,7 +1035,7 @@ function overallScorePanel(r) {
 
         ${[
           [
-            'Highest Score',
+            'Highest Model Score',
             displayScore(r.highest_score),
             scoreColor(r.highest_score_level)
           ],
@@ -1064,8 +1100,9 @@ function overallScorePanel(r) {
 
       <p class="nt">
         Overall score is the mean of available pair
-        maximum scores. Score levels are descriptive
-        and do not represent clinical risk or probability.
+        maximum side-effect scores. Alert levels describe
+        model outputs, not clinical risk, severity or
+        patient-specific probability.
       </p>
 
     </section>`;
@@ -1146,7 +1183,7 @@ function renderMulti(r) {
       ${overallScorePanel(r)}
 
        <p>Prediction status: ${E(r.prediction_status)}</p>
-      <p>Clinical risk: Not determined</p>
+      <p>Clinical risk assessment: Not assessed</p>
       <p class="nt">Model: ${E(r.model_version)}</p>
 
       ${multiGraph(r)}
@@ -1221,7 +1258,7 @@ const card = p => {
     return heading +
       '<p><b>Model prediction unavailable</b></p>' +
       '<p>No indexed model prediction exists for this drug pair.</p>' +
-      '<p>Clinical risk: Not determined</p>' +
+      '<p>Clinical risk assessment: Not assessed</p>' +
       '<p class="nt">Missing predictions do not establish safety.</p>' +
       '<p class="nt">DRKG information below is independent of the model prediction.</p>' +
       renderDRKG(p) +
@@ -1230,7 +1267,7 @@ const card = p => {
 
   if (p.status !== 'ok') {
     return heading +
-      '<p>Prediction could not be completed. Clinical risk: Not determined.</p></article>';
+      '<p>Prediction could not be completed. Clinical risk assessment: Not assessed.</p></article>';
   }
 
   const effects = Array.isArray(p.side_effects)
@@ -1270,7 +1307,7 @@ const card = p => {
         : 'N/A'}</b>
     </p>
 
-    <p>Clinical risk: Not determined</p>
+    <p>Clinical risk assessment: Not assessed</p>
 
     <p class="nt">
       Model scores are not calibrated clinical probabilities.
@@ -1336,7 +1373,7 @@ const histCard = (a, i) => {
         ${r.drug_count} drugs |
         ${E(r.prediction_status)}
       </p>
-      <p class="nt">Clinical risk: Not determined</p>
+      <p class="nt">Clinical risk assessment: Not assessed</p>
       <div class="rw">
         <button class="bt b2 sm" data-view="${i}">
           View details
@@ -1371,7 +1408,7 @@ const histCard = (a, i) => {
       No data: ${nd} |
       Errors: ${errors}
     </p>
-    <p class="nt">Clinical risk: Not determined</p>
+    <p class="nt">Clinical risk assessment: Not assessed</p>
     <div class="rw">
       <button class="bt b2 sm" data-view="${i}">
         View details
@@ -1634,7 +1671,7 @@ const pages = {
         <p>Successful predictions: ${ok}</p>
         <p>No indexed prediction: ${nd}</p>
         <p>Errors: ${errors}</p>
-        <p><b>Clinical risk: Not determined</b></p>
+        <p><b>Clinical risk assessment: Not assessed</b></p>
         <p class="nt">Model: ${E(r.model_version)}</p>
         <p class="nt">Graph: ${E(r.graph_version || 'Unavailable')}</p>
       </div>
