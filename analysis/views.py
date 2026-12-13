@@ -1,24 +1,15 @@
-import logging
-import re
-
-from django.conf import settings
-from django.contrib.auth.decorators import login_required
-from django.db.models import Q
 from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.exceptions import ParseError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
-from .models import Analysis, Drug
-from .predictor import ModelUnavailable, get_predictor
-
-logger = logging.getLogger(__name__)
-ID_RE = re.compile(r'^DB\d{5}$')
-NOTE = 'Results are derived from pairwise interactions; the combined effect of three or more drugs is not modeled.'
+from . import sumgnn_client
+from .models import Analysis
 
 
-# --- Sayfalar ---
+
 def drugs(request):
     return render(request, 'analysis/drugs.html')
 
@@ -42,7 +33,114 @@ def history(request):
     return render(request, 'analysis/history.html')
 
 
-# --- API (API_SPEC.md) ---
+@api_view(['GET'])
+def health(request):
+    model_health, status = sumgnn_client.get_model_health()
+
+    ready = (
+        status == 200
+        and model_health.get("model_loaded") is True
+    )
+
+    return Response({
+        "status": "ok" if ready else "degraded",
+        "api_version": "0.2.0",
+        "model_available": ready,
+        "sumgnn": model_health
+    })
+
+
+@api_view(['GET'])
+def api_drugs(request):
+    query = request.query_params.get("q", "")
+
+    result, status = sumgnn_client.search_drugs(query)
+
+    return Response(result, status=status)
+
+
+@api_view(['POST'])
+def api_predict(request):
+    result, status = sumgnn_client.predict_drugs(
+        request.data
+    )
+
+    if status != 200:
+        return Response(result, status=status)
+
+    if (
+        not isinstance(result, dict)
+        or not isinstance(result.get('pairs'), list)
+        or not result.get('pairs')
+        or not isinstance(result.get('model_version'), str)
+        or not result.get('model_version')
+        or result.get('model_version') == 'mock'
+    ):
+        return err(
+            'INVALID_MODEL_RESPONSE',
+            'The model returned an invalid result.',
+            502
+        )
+
+    from django.utils import timezone
+    from django.db import DatabaseError
+    import logging
+
+    result = dict(result)
+
+    result.pop('history_id', None)
+    result['history_saved'] = False
+
+    names = {}
+
+    for pair in result['pairs']:
+        if not isinstance(pair, dict):
+            return err(
+                'INVALID_MODEL_RESPONSE',
+                'Invalid pair result.',
+                502
+            )
+
+        for side in ('a', 'b'):
+            drug_id = pair.get('drug_' + side)
+            name = pair.get('drug_' + side + '_name')
+
+            if drug_id:
+                names[drug_id] = name or drug_id
+
+    result['names'] = names
+    result['t'] = int(
+        timezone.now().timestamp() * 1000
+    )
+
+    if request.user.is_authenticated:
+        try:
+            stored_result = dict(result)
+            stored_result['history_saved'] = True
+
+            item = Analysis.objects.create(
+                user=request.user,
+                result=stored_result
+            )
+
+            result['history_saved'] = True
+            result['history_id'] = item.pk
+
+        except DatabaseError:
+            logging.getLogger(__name__).exception(
+                'Analysis history could not be saved'
+            )
+
+    return Response(result, status=status)
+
+
+@api_view(['GET'])
+def api_model_info(request):
+    result, status = sumgnn_client.get_model_info()
+
+    return Response(result, status=status)
+
+
 def err(code, message, status, details=None):
     error = {'code': code, 'message': message}
     if details:
@@ -50,81 +148,23 @@ def err(code, message, status, details=None):
     return Response({'error': error}, status=status)
 
 
-def drug_dict(d):
-    return {'drug_id': d.drug_id, 'name': d.name, 'active_ingredient': d.active_ingredient,
-            'drug_class': d.drug_class, 'usage': d.usage}
-
-
 @api_view(['GET'])
-def health(request):
-    """Sunucu ve REST Framework ayarlarının çalıştığını doğrular."""
-    return Response({'status': 'ok', 'api_version': 'v0.1'})
-
-
-@api_view(['GET'])
-def drug_list(request):
-    q = request.query_params.get('q', '').strip()
-    qs = Drug.objects.all()
-    limit = 200
-    if q:
-        if len(q) < 2:
-            return err('INVALID_REQUEST', 'q en az 2 karakter olmalıdır.', 400)
-        qs = qs.filter(Q(name__icontains=q) | Q(active_ingredient__icontains=q) | Q(drug_id__icontains=q))
-        limit = 20
-    return Response({'results': [drug_dict(d) for d in qs[:limit]]})
-
-
-@api_view(['GET'])
-def drug_get(request, drug_id):
-    drug = Drug.objects.filter(drug_id=drug_id).first()
-    if not drug:
-        return err('UNKNOWN_DRUG', 'İlaç bulunamadı.', 404, [drug_id])
-    return Response(drug_dict(drug))
-
-
-@api_view(['POST'])
-def predict(request):
-    try:
-        data = request.data
-    except ParseError:
-        return err('INVALID_REQUEST', 'Geçersiz JSON.', 400)
-    ids = data.get('drugs') if isinstance(data, dict) else None
-    if not isinstance(ids, list) or not all(isinstance(i, str) and ID_RE.match(i) for i in ids):
-        return err('INVALID_REQUEST', '"drugs" alanı DrugBank kimliklerinden (DB00000) oluşan bir liste olmalıdır.', 400)
-    if len(ids) < 2:
-        return err('TOO_FEW_DRUGS', 'En az 2 ilaç gönderilmelidir.', 422)
-    if len(ids) > settings.MAX_DRUGS:
-        return err('TOO_MANY_DRUGS', f'En fazla {settings.MAX_DRUGS} ilaç gönderilebilir.', 422)
-    dup = sorted({i for i in ids if ids.count(i) > 1})
-    if dup:
-        return err('DUPLICATE_DRUG', 'Aynı ilaç birden fazla kez gönderilmiş.', 422, dup)
-    names = dict(Drug.objects.filter(drug_id__in=ids).values_list('drug_id', 'name'))
-    unknown = [i for i in ids if i not in names]
-    if unknown:
-        return err('UNKNOWN_DRUG', 'Bir veya daha fazla ilaç bulunamadı.', 422, unknown)
-    try:
-        predictor = get_predictor()
-        pairs = predictor.predict(ids, names)
-    except ModelUnavailable:
-        return err('MODEL_UNAVAILABLE', 'Model şu anda hazır değil.', 503)
-    except Exception:
-        logger.exception('Tahmin sırasında hata')
-        return err('ANALYSIS_FAILED', 'Analiz tamamlanamadı.', 500)
-    return Response({'api_version': 'v0.1', 'model_version': predictor.model_version,
-                     'graph_version': predictor.graph_version, 'note': NOTE, 'pairs': pairs})
-
-
-@api_view(['GET', 'POST'])
 @permission_classes([IsAuthenticated])
 def history_list(request):
-    if request.method == 'POST':
-        data = request.data
-        if not isinstance(data, dict) or not isinstance(data.get('pairs'), list):
-            return err('INVALID_REQUEST', 'Result must contain a "pairs" list.', 400)
-        item = Analysis.objects.create(user=request.user, result=data)
-        return Response({'id': item.id}, status=201)
-    items = Analysis.objects.filter(user=request.user)[:50]
-    return Response({'results': [{'id': a.id, 'created_at': a.created_at.isoformat(), 'result': a.result} for a in items]})
+    items = Analysis.objects.filter(
+        user=request.user
+    ).order_by('-created_at')[:50]
+
+    return Response({
+        'results': [
+            {
+                'id': a.id,
+                'created_at': a.created_at.isoformat(),
+                'result': a.result
+            }
+            for a in items
+        ]
+    })
 
 
 @api_view(['DELETE'])
@@ -132,3 +172,91 @@ def history_list(request):
 def history_delete(request, pk):
     deleted, _ = Analysis.objects.filter(user=request.user, pk=pk).delete()
     return Response(status=204) if deleted else err('NOT_FOUND', 'Analysis not found.', 404)
+
+
+
+@api_view(['GET'])
+def drug_get(request, drug_id):
+
+    result, status = sumgnn_client.search_drugs(drug_id)
+
+    if status != 200:
+        return Response(result, status=status)
+
+    for item in result.get("results", []):
+        if item.get("drug_id") == drug_id:
+            return Response(item)
+
+    return err(
+        "UNKNOWN_DRUG",
+        "Drug not found in the model catalog.",
+        404,
+        [drug_id]
+    )
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def api_multidrug(request):
+
+    result, status = sumgnn_client.predict_multidrug(
+        request.data
+    )
+
+    if status != 200:
+        return Response(result, status=status)
+
+    if (
+        not isinstance(result, dict)
+        or result.get("analysis_type") !=
+            "joint_graph_with_pairwise_sumgnn_summary"
+        or not result.get("model_version")
+        or result.get("model_version") == "mock"
+        or not isinstance(result.get("biological_graph"), dict)
+        or not isinstance(result.get("all_side_effects"), list)
+        or not isinstance(result.get("prediction_coverage"), dict)
+    ):
+        return err(
+            "INVALID_MODEL_RESPONSE",
+            "Invalid multidrug model response.",
+            502
+        )
+
+    from django.utils import timezone
+    from django.db import DatabaseError
+    import logging
+
+    result = dict(result)
+
+    result.pop("history_id", None)
+    result["history_saved"] = False
+
+    result["names"] = {
+        str(node["id"]).replace("Compound::", ""):
+            node.get("name") or node["id"]
+        for node in result["biological_graph"]["nodes"]
+        if node.get("type") == "drug"
+    }
+
+    result["t"] = int(
+        timezone.now().timestamp() * 1000
+    )
+
+    try:
+        stored = dict(result)
+        stored["history_saved"] = True
+
+        item = Analysis.objects.create(
+            user=request.user,
+            result=stored
+        )
+
+        result["history_saved"] = True
+        result["history_id"] = item.pk
+
+    except DatabaseError:
+        logging.getLogger(__name__).exception(
+            "Multidrug history could not be saved"
+        )
+
+    return Response(result)

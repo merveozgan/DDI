@@ -199,7 +199,7 @@ Değişiklik kuralı: Sözleşmede değişiklik gerekirse `API_SPEC.md` güncell
 
 - `GET /api/drugs/`: `q` verilmezse tüm ilaçlar (en çok 200), `q` verilirse en az 2 karakter ve en çok 20 sonuç. Her kayıt: `drug_id`, `name`, `active_ingredient`, `drug_class`, `usage`.
 - `GET /api/drugs/<drug_id>/`: tek ilaç kaydı; yoksa 404 ve `UNKNOWN_DRUG`.
-- Tahmin edici `analysis/predictor.py` içindeki `MockPredictor`'dur; K1'in modeli aynı arayüzü uygulayınca `settings.PREDICTOR` değiştirilir.
+- Prediction requests are forwarded to the real SumGNN FastAPI service through `analysis/sumgnn_client.py`. The legacy mock predictor is not used.
 
 ---
 
@@ -211,3 +211,95 @@ Analiz ve geçmiş sayfaları giriş gerektirir. Geçmiş, oturum açmış kulla
 - `GET /api/history/`: kullanıcının son 50 analizi: `{"results": [{"id", "created_at", "result"}]}`.
 - `DELETE /api/history/<id>/`: analizi siler (204); başkasının veya olmayan kayıt için 404.
 - Oturum açılmamışsa üç uç nokta da 403 döner. `POST /api/predict/` herkese açık kalır.
+
+### Integrated K1 prediction behavior
+
+- Predictions use the trained SumGNN model.
+- Each indexed pair has 100 side-effect scores.
+- Scores are uncalibrated model outputs.
+- Clinical risk is not determined.
+- DrugBank mappings remain provisional.
+- DRKG associations are post-hoc graph evidence.
+- Missing predictions do not establish safety.
+- No synthetic prediction fallback is used.
+
+
+### Integrated server-side analysis history
+
+- POST /api/predict/ forwards requests to the real
+  SumGNN service.
+- Successful API responses are saved automatically
+  for authenticated users.
+- The server generates result timestamps and names.
+- Anonymous prediction requests do not create
+  account history.
+- history_saved indicates whether persistence succeeded.
+- history_id is returned when a history record is created.
+- GET /api/history/ returns up to 50 records belonging
+  to the authenticated user.
+- POST /api/history/ is no longer supported.
+- DELETE /api/history/<id>/ deletes only records
+  belonging to the authenticated user.
+- A history storage failure does not replace a real
+  prediction with synthetic results.
+
+This section supersedes earlier client-side history
+creation instructions.
+
+## Final SumGNN Integration
+
+- Model: K2_Conservative_20Epoch_Seed42
+- Dataset: TWOSIDES and DRKG
+- Supported drugs: 283
+- Indexed pairs: 2443
+- Side effect labels: 100
+- Input: 2-10 distinct drugs
+- Micro AUPRC: 0.813839
+- Macro AUPRC: 0.793476
+- Macro AUROC: 0.792826
+- Micro F1: 0.739595
+- Macro F1: 0.715835
+- Django tests: 19/19 PASS
+- Delivery package test: PASS
+
+### Multi-drug API
+
+POST /api/multidrug/
+
+Overall score is the mean of successful pair maximum scores.
+
+LOW: below 0.40
+MEDIUM: 0.40 to below 0.70
+HIGH: 0.70 to 1.00
+NO DATA: prediction unavailable.
+
+### Installation
+
+Model Python: 3.8.10
+PyTorch: 1.7.1
+DGL: 0.6.1
+HTTPX: 0.27.2
+
+Use the supplied requirements.lock.txt.
+Restore LMDB according to MANIFEST.json.
+
+From K2_Training/SumGNN_K2:
+
+    python -m uvicorn api.multidrug_api:app --host 127.0.0.1 --port 8003
+
+From DDI using its separate Python environment:
+
+    python manage.py migrate
+    python manage.py runserver 127.0.0.1:8000
+
+Set DGLBACKEND=pytorch for the model.
+Set SUMGNN_API_URL=http://127.0.0.1:8003 for Django.
+
+### Limitations
+
+Scores are not clinical probabilities.
+Multi-drug analysis aggregates pairwise predictions.
+Missing predictions do not indicate safety.
+Graph associations do not establish clinical causality.
+Fresh dependency installation remains unverified.
+Research and educational use only.

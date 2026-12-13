@@ -137,7 +137,7 @@ MAILERS = {
 }
 
 # Tahmin edici: K1'in modeli hazır olunca buraya modelin sınıf yolunu yazın (bkz. analysis/predictor.py)
-PREDICTOR = 'analysis.predictor.MockPredictor'
+
 MAX_DRUGS = 10
 
 LOGIN_URL = '/accounts/login/'

@@ -6,7 +6,7 @@
   <title>{% block title %}DDI Platform{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body data-page="{% block page %}{% endblock %}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}" {% block attrs %}{% endblock %}>
+<body data-page="{% block page %}{% endblock %}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}" data-user-id="{% if user.is_authenticated %}{{ user.pk }}{% else %}guest{% endif %}" {% block attrs %}{% endblock %}>
   <a class="skip" href="#main">Skip to content</a>
   <aside class="sb">
     <a class="logo" href="{% url 'core:home' %}"><b>DDI Platform</b><span>Drug Interaction Analysis System</span></a>
