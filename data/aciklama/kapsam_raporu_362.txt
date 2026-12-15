@@ -1,0 +1,63 @@
+DRKG ACIKLAMA KAPSAM RAPORU (model: K1_Expanded_362_20Epoch_Seed42)
+======================================================================
+Model ilaci: 362  |  DrugBank kimlikli: 361
+  Gecici esleme: Vincristine DB00541, Arsenic trioxide DB01169
+  DrugBank kimligi olmayan: 1  Medroxyprogesterone
+  DRKG'de hic gecmeyen: 1  DB19378 Megestrol
+  DRKG'de var ama gen ve yan etki baglantisi yok: 0  
+  En az bir enzim baglantisi olan ilac: 305 / 361 (84.5%)
+  En az bir hedef baglantisi olan ilac: 354 / 361 (98.1%)
+  En az bir tasiyici baglantisi olan ilac: 90 / 361 (24.9%)
+  En az bir gen baglantisi olan ilac: 359 / 361 (99.4%)
+  En az bir yolak baglantisi olan ilac: 357 / 361 (98.9%)
+  En az bir yan etki baglantisi olan ilac: 331 / 361 (91.7%)
+
+Cift: 7641
+  tamam: 7577
+  ilac_drkg_de_yok: 48
+  drugbank_kimligi_eksik: 16
+
+Aciklanabilir ciftlerde (7577):
+  En az bir ortak enzim veya hedef:           4027 / 7577 (53.1%)
+  En az bir ortak enzim, hedef veya tasiyici: 4119 / 7577 (54.4%)
+  En az bir ortak enzim    : 3701 / 7577 (48.8%)
+  En az bir ortak hedef    : 522 / 7577 (6.9%)
+  En az bir ortak tasiyici : 458 / 7577 (6.0%)
+  En az bir ortak gen      : 6402 / 7577 (84.5%)
+  En az bir ortak yolak    : 7570 / 7577 (99.9%)
+  En az bir ortak yan etki : 6615 / 7577 (87.3%)
+  DRKG'de DrugBank etkilesim kaydi var:       5460 / 7577 (72.1%)
+
+En guclu kanit dagilimi (tum ciftler):
+  ortak enzim     3701
+  ortak gen       2283
+  ortak yolak     1168
+  ortak hedef     326
+  ortak tasiyici  92
+  hesaplanamadi   64
+  ortak yan etki  4
+  yok             3
+
+Split bazinda (en az bir ortak enzim/hedef / aciklanabilir cift):
+  test       594 / 1125 (52.8%)   (toplam cift: 1137)
+  train      2831 / 5326 (53.2%)   (toplam cift: 5371)
+  valid      602 / 1126 (53.5%)   (toplam cift: 1133)
+
+En sik ortak enzimler (cift sayisi):
+  CYP3A4       2948
+  CYP2D6       783
+  CYP2C9       759
+  CYP3A5       700
+  CYP2C8       534
+  CYP1A2       362
+  CYP2C19      280
+  CYP3A7       219
+  CYP2B6       197
+  UGT1A1       79
+
+Notlar:
+- Yolaklar ilacin tum genleri uzerinden gelir (Hetionet GpPW); cok genis olabilir, zayif kanittir.
+- CYP3A4 gibi cok ilacin ortak enzimi tek basina zayif kanittir.
+- DRKG yan etkileri UMLS kodlu (SIDER); modelin MedDRA etiketleriyle dogrudan eslesmez.
+- Aciklamalar sonradan iliskilendirmedir; modelin gerekcesi veya klinik nedensellik degildir.
+- DrugBank etkilesim kaydi sadece bilgi amaclidir; model egitiminde kullanilmadi.

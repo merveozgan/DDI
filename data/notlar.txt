@@ -120,3 +120,74 @@ ACIK NOKTALAR
   Danisman sutunlari: aciklama_anlamli_mi, klinik_risk_tahmini (dusuk/orta/yuksek, risk etiketi icin girdi), danisman_notu.
 - Gene::drugbank:BE0004796 = DNA (hedefleyen ilaclar sisplatin, siklofosfamid, karmustin, dornaz alfa).
   Danisman listesinde ve API dosyasinda (aciklama_283.py, 57 yol) "DNA" olarak adlandirildi. GitHub kopyasi henuz eski.
+- Arzu'nun cevabi (10.12.2026):
+  Medroxyprogesterone (RxNorm 6691, CID 10631) asetatsiz; DB00603 (asetat) formul/InChIKey eslesmiyor -> kullanilmayacak, 6 cift aciklamasiz.
+  Megestrol (RxNorm 6703, CID 19090, C22H30O3) asetatsiz; Megestrol acetate (CID 11683, C24H32O4) farkli -> DB00351 kullanilmayacak,
+  DB19378 gecici aday olarak kaliyor, 16 cift aciklamasiz.
+  Vincristine DB00541: RxNorm/formul/baglanti eslesiyor, stereokimya farkli -> etken madde duzeyinde gecici esleme olarak kalir.
+  Arsenic trioxide DB01169: RxNorm/formul eslesiyor, iyonik/bagli gosterim farkli -> gecici esleme olarak kalir.
+  K1 model ozelliklerini ve API katalogunu degistirmedi. JSON formati API icin uygun bulundu.
+  Aciklamalar "olasi biyolojik baglanti" olarak gosterilecek, modelin karar gerekcesi olarak degil.
+- Model ilaclarinin siniflari (model_ilac_siniflari.py -> model_ilac_siniflari.csv, ATC DRKG'den):
+  286 ilacin 25'i kemoterapi (L01), 7'si kanserde hormon tedavisi (L02), 254'u diger.
+  En kalabalik gruplar: sinir sistemi 81 (antipsikotik/anksiyolitik 29, antidepresan 21), kalp-damar 42.
+  Celecoxib RxNav'da L01XX33 ama DrugBank/DRKG'de yalnizca M01 (NSAII) oldugu icin burada kemoterapi sayilmadi (RxNav sayimi 26 idi).
+- Yon analizi (yon_analizi.py -> aciklama_283/yon_analizi.csv, 10.12.2026):
+  Soru: "A -> CYP'yi baskilar -> B kanda artar" gibi yonlu aciklama DRKG'den uretilebilir mi?
+  Roller GNBR (N, E-, E+, A+, K) ve DGIDB (INHIBITOR, ACTIVATOR) iliskilerinden alindi.
+  Sonuc: 2443 ciftin 303'unde (%12,4) yonlu cumle uretilebiliyor (test: 41/358); B'nin yikildigi da yazili "guclu" olan sadece 7.
+  Kalite sorunu: GNBR makalelerden otomatik cikarilmis, substrat ile baskilayiciyi karistiriyor.
+  Dogru gorunenler: Fluorouracil-CYP2C9 (61 cift), Fluconazole/Voriconazole-CYP3A4, Verapamil, Cimetidine, Gemfibrozil-CYP2C8, Fluoxetine/Bupropion-CYP2D6.
+  Hatali: Carbamazepine CYP3A4'u "baskilar" (gercekte INDUKLER, ters yon!), Midazolam, Lidocaine, Ketamine (substrat, baskilayici degil).
+  Karar onerisi: GNBR yonunu otomatik gosterme; raporda yon "ileride yapilacak" olsun ya da FDA'nin CYP inhibitor/indukleyici tablosundan
+  elle dogrulanmis kucuk bir liste (Yasemin hoca onayiyla) kullanilsin.
+
+12.12.2026 - Arzu'nun nihai modeli (GitHub k1-k3-interface-integration, commit f054712, 10.12)
+- Model K2_Conservative_20Epoch_Seed42, DRKG'den kurulan 346.191 kenarlik grafla egitildi (gen-gen 298.337, gen-yolak 32.224, ilac-gen 15.630).
+  Kontrol edildi: ilac-ilac ve ilac-yan etki kenari yok; train/val/test ciftleri ayrik. GNBR kullanilmamis, yon bilgisi DGIdb'den.
+- Test: Micro F1 0,740, Macro F1 0,716, Micro PR-AUC 0,814, Macro ROC-AUC 0,793 (onceki modelden biraz dusuk).
+- Coklu ilac analizi ikili tahminlerin ortalamasi. LOW <0,40, MEDIUM 0,40-0,70, HIGH >=0,70; test ciftlerinin %90'i HIGH, sinirlarin klinik dayanagi yok.
+- K2'nin cift_aciklama_api.json, cift_aciklama_2443.csv ve ilac_komsu_283.csv dosyalari API'de kullaniliyor.
+- Merve icin belge guncellendi: K2_calismalari_Merve_icin_v2.docx (ilk surum eski modele gore).
+
+13.12.2026 - Yeni kemoterapi ilaclari paketi (yeni_ilaclar_paketi.py -> yeni_ilaclar/, zip: K2_yeni_ilaclar_paketi.zip)
+- Neden: metotreksat, doksorubisin, sisplatin, paklitaksel gibi ilaclar modelde yok (K1'in SumGNN ilac sozlugunde yoktu).
+- 76 yeni L01 ilaci, 5.198 yeni cift, 100 ayni etiket. Model 286 -> 362 ilac, 2.443 -> 7.641 cift olur. K1 yeniden egitmeli.
+- Graf 586.734 kenar (eski 346.191), ilac-ilac kenari yok. Ayni yontem K1'in grafini ve 2.443 etiketini birebir uretti.
+- 17 antikor/protein ilaci SMILES olmadigi icin disarida. Kimlikler PubChem ile karsilastirildi, eczaci onayi yok.
+
+15.12.2026 - K1 V2 modeli icin aciklamalar (362 ilac, 7.641 cift)
+----------------------------------------------------------------
+Arzu 13.12'de V2 modelini yukledi (dal: k1-k3-interface-integration,
+model_delivery/K1_V2_Final_Delivery.zip). Gonderdigim 76 yeni ilac paketini
+kullanmis: 362 ilac, 7.641 cift, 586.734 kenar, esik 0,40.
+Test: Micro AP 0,819 / Macro AP 0,796 / Macro ROC-AUC 0,792 / Micro F1 0,729.
+Meral de ayni gun arayuzu SumGNN API'sine bagladi (dal: interface).
+
+Sorun: V2 paketinin icindeki api/ibrahim_data/ klasorunde benim ESKI aciklama
+dosyalarim duruyordu (2.443 cift, 283 ilac). Yeni 5.198 cift aciklamasizdi.
+
+Yapilan: aciklama_362.py yazildi (aciklama_283.py'nin genisletilmis hali,
+kurallar ayni). Girdi: Arzu'nun drug_catalog_api.csv (362 ilac) ve
+drug_pair_index.json (7.641 cift), v2_girdi/ klasorune kopyalandi.
+Cikti aciklama_362/ klasorunde:
+  ilac_komsu_362.csv      219.631 satir
+  cift_aciklama_7641.csv  7.641 cift, ozet
+  cift_aciklama_7641.json 48 MB, ayrintili (GitHub'a konmadi, Drive'da)
+  cift_aciklama_api.json  7.641 cift, 7.570'i found (API bicimi, kg_adapter okur)
+  kapsam_raporu.txt
+
+Kapsam: 7.577 cift aciklanabildi. En az bir ortak enzim/hedef: %53,1
+(eskisi %57,3; yeni ilaclarin bir kismi daha az DRKG kaydina sahip).
+Ortak gen %84,5, ortak yolak %99,9, DRKG'de DrugBank DDI kaydi olan %72,1.
+En sik ortak enzimler: CYP3A4 2.948 cift, CYP2D6 783, CYP2C9 759.
+
+Aciklanamayan 64 cift:
+  48 cift - Megestrol (DB19378) DRKG'de hic gecmiyor
+  16 cift - Medroxyprogesterone'un DrugBank kimligi yok (Arzu'nun karari:
+            asetatli DB00603 farkli molekul, kullanilmayacak)
+Vincristine DB00541 ve Arsenic trioxide DB01169 gecici esleme olarak duruyor
+(Arzu 10.12'de onayladi).
+
+Dogrulama: eski dosyadaki 2.443 ciftin yollari yeni dosyada birebir ayni cikti
+(0 fark). Yani kurallar degismedi, sadece kapsam buyudu.
