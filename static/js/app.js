@@ -1163,6 +1163,301 @@ function detailedPairScores(r) {
 }
 
 
+
+// V2.1 expanded pairwise biological evidence
+
+function pairBiologicalEvidence(r) {
+
+  const pairs = r.pair_biological_evidence;
+
+  if (!Array.isArray(pairs)) {
+    return `<p class="nt">
+      Expanded pair evidence is unavailable
+      for this older analysis.
+    </p>`;
+  }
+
+  const summary = r.biological_evidence_summary || {};
+
+  return `
+    <h4>Pairwise Biological Evidence</h4>
+
+    <p>
+      ${E(summary.pairs_with_paths ?? 0)} /
+      ${pairs.length} pairs with biological paths
+    </p>
+
+    <p>
+      Total biological paths:
+      <b>${E(summary.total_biological_paths ?? 0)}</b>
+    </p>
+
+    <p>
+      Known DDI records:
+      <b>${E(summary.known_ddi_pairs ?? 0)}</b>
+    </p>
+
+    <p class="nt">
+      Full DRKG post-hoc associations.
+      These records are independent of model scores
+      and do not establish clinical causality.
+    </p>
+
+    <details>
+      <summary>
+        Explore biological evidence (${pairs.length} pairs)
+      </summary>
+
+      ${pairs.map((p,i) => `
+        <details
+          data-pair-evidence="${i}"
+          style="margin:12px 0">
+
+          <summary>
+            ${p.drug_ids.map((id,j) =>
+              E(p.drug_names?.[j] ||
+                r.names?.[id] || id)
+            ).join(' + ')}
+
+            | ${E(p.biological_path_count ?? 0)} paths
+          </summary>
+
+          <div data-evidence-content></div>
+        </details>
+      `).join('')}
+
+    </details>`;
+}
+
+function pairEvidenceContent(p) {
+
+  const paths = p.biological_paths || [];
+  const categories = p.shared_biological_evidence || [];
+  const known = p.known_ddi_record || {};
+
+  const ddiText = known.found === true
+    ? 'Record found in DRKG / DrugBank'
+    : known.found === false
+      ? 'Record not found in indexed graph'
+      : 'Insufficient data';
+
+  const categoryNames = {
+    shared_enzymes: 'Shared enzymes',
+    shared_targets: 'Shared targets',
+    shared_carriers: 'Shared carriers',
+    shared_genes: 'Shared genes',
+    shared_pathways: 'Shared pathways',
+    shared_side_effects: 'Shared side effects'
+  };
+
+  return `
+    <article class="cd">
+
+      <p>
+        <b>Prediction status:</b>
+        ${E(p.prediction_status)}
+      </p>
+
+      <p>
+        <b>Explanation status:</b>
+        ${E(p.explanation_status)}
+      </p>
+
+      <p>
+        <b>Known DDI Record:</b>
+        ${E(ddiText)}
+      </p>
+
+      <p class="nt">
+        Source: ${E(known.source || 'Unavailable')}
+      </p>
+
+      <h4>Biological relationship paths</h4>
+
+      ${paths.length ? paths.map(path => `
+        <article class="cd">
+
+          <p>
+            <b>${E(
+              String(path.evidence || 'association')
+                .replaceAll('_',' ')
+            )}</b>
+          </p>
+
+          <div style="
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            flex-wrap:nowrap;
+            overflow-x:auto;
+            justify-content:flex-start;
+            gap:12px;
+            padding:16px 0">
+
+            ${(path.path || []).map((node,i) => `
+
+              ${i ? `
+                <div style="text-align:center">
+                  <small>${E(
+                    path.relations?.[i-1] || 'association'
+                  )}</small>
+                  <div style="font-size:22px">
+                    &#8212;
+                  </div>
+                </div>
+              ` : ''}
+
+              <div style="
+                padding:12px;
+                border:1px solid #9bb4d0;
+                border-radius:8px;
+                background:${node.type === 'drug'
+                  ? '#e7effa' : '#e1f3e7'};
+                color:#173554;
+                text-align:center">
+
+                <b>${E(node.name || node.id)}</b>
+                <div>${E(node.type)}</div>
+
+              </div>
+
+            `).join('')}
+
+          </div>
+
+          <p class="nt">
+            Source: ${E(path.source || 'DRKG')}
+          </p>
+
+          <p class="nt">
+            Explanation graph:
+            ${E(path.graph_version || 'Unavailable')}
+          </p>
+
+        </article>
+      `).join('') : `
+        <p>No precomputed biological path available.</p>
+      `}
+
+      <h4>Shared biological relationships</h4>
+
+      ${categories.map(item => `
+        <details style="margin:8px 0">
+          <summary>
+            ${E(categoryNames[item.type] || item.type)}
+            (${E(item.shared_count ?? 0)})
+          </summary>
+
+          <p>
+            ${E(String(item.status || '')
+              .replaceAll('_',' '))}
+          </p>
+
+          <p class="nt">
+            Source: ${E(item.source || 'Unavailable')}
+          </p>
+
+          ${(item.items || []).length ? `
+            <ul>
+              ${item.items.map(x => `
+                <li>${E(x.name || x.id)}</li>
+              `).join('')}
+            </ul>
+          ` : '<p>No shared records available.</p>'}
+
+        </details>
+      `).join('')}
+
+      <p class="nt">
+        Shared DRKG side effects use UMLS terminology
+        and are not directly aligned with predicted
+        MedDRA labels.
+      </p>
+
+      <p class="nt">
+        Missing graph records do not establish safety.
+        Biological paths do not establish causal direction.
+      </p>
+
+    </article>`;
+}
+
+function bindPairBiologicalEvidence(r, container) {
+
+  container.querySelectorAll(
+    '[data-pair-evidence]'
+  ).forEach(el => {
+
+    el.addEventListener('toggle', () => {
+
+      if (!el.open || el.dataset.loaded === '1') return;
+
+      const index = Number(el.dataset.pairEvidence);
+      const pair = r.pair_biological_evidence?.[index];
+      const target = el.querySelector(
+        '[data-evidence-content]'
+      );
+
+      if (!pair || !target) return;
+
+      target.innerHTML = pairEvidenceContent(pair);
+      el.dataset.loaded = '1';
+
+    });
+
+  });
+}
+
+function saveAnalysisForResults(result, historyId) {
+
+  const size = new Blob([
+    JSON.stringify(result)
+  ]).size;
+
+  const id = historyId || result.history_id;
+
+  // Large saved results are loaded from server history.
+  if (size > 2000000 && id &&
+      result.history_saved !== false) {
+
+    saveSession('last', {
+      history_reference: id
+    });
+
+  } else {
+
+    saveSession('last', result);
+
+  }
+}
+
+async function loadAnalysisForResults() {
+
+  const stored = J('last', null);
+
+  if (!stored?.history_reference) {
+    return stored;
+  }
+
+  const response = await api('/api/history/');
+
+  if (!response.ok) {
+    throw new Error('History unavailable');
+  }
+
+  const item = response.j.results.find(
+    a => String(a.id) ===
+      String(stored.history_reference)
+  );
+
+  if (!item) {
+    throw new Error('Saved analysis unavailable');
+  }
+
+  return item.result;
+}
+
+
 function renderMulti(r) {
   const c = r.prediction_coverage;
 
@@ -1189,6 +1484,7 @@ function renderMulti(r) {
       ${multiGraph(r)}
       ${multiMechanisms(r)}
       ${multiPathways(r)}
+      ${pairBiologicalEvidence(r)}
 
       <h4>Top 10 side effect scores</h4>
 
@@ -1612,7 +1908,7 @@ const pages = {
           throw {code:'ANALYSIS_FAILED'};
         }
 
-        saveSession('last', res);
+        saveAnalysisForResults(res);
 
         location.href = '/results/';
       } catch (err) {
@@ -1623,13 +1919,25 @@ const pages = {
     onSel();
   },
 
-  results() {
+  async results() {
     if (!AUTH) {
       location.replace('/accounts/login/');
       return;
     }
 
-    const r = J('last', null), o = $('#out');
+    const o = $('#out');
+    let r;
+
+    try {
+      r = await loadAnalysisForResults();
+    } catch (err) {
+      o.innerHTML = `<div class="cd">
+        <h2>Saved analysis unavailable</h2>
+        <p>Open your history or run a new analysis.</p>
+        <a class="bt" href="/history/">History</a>
+      </div>`;
+      return;
+    }
 
     if (!validResult(r)) {
       o.innerHTML = `<div class="cd">
@@ -1644,6 +1952,7 @@ const pages = {
 
     if (isMulti(r)) {
       o.innerHTML = renderMulti(r);
+      bindPairBiologicalEvidence(r, o);
       return;
     }
 
@@ -1705,7 +2014,10 @@ const pages = {
     list = h.j.results.filter(a => validResult(a.result)); draw();
     o.onclick = async e => {
       const v = e.target.closest('[data-view]'), d = e.target.closest('[data-del]');
-      if (v) { saveSession('last', list[v.dataset.view].result); location.href = '/results/'; }
+      if (v) { saveAnalysisForResults(
+        list[v.dataset.view].result,
+        list[v.dataset.view].id
+      ); location.href = '/results/'; }
       if (d) { const r = await api('/api/history/' + d.dataset.del + '/', {method:'DELETE'}); if (r.ok) { list = list.filter(a => a.id != d.dataset.del); draw(); } }
     };
   }
