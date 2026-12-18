@@ -191,3 +191,38 @@ Vincristine DB00541 ve Arsenic trioxide DB01169 gecici esleme olarak duruyor
 
 Dogrulama: eski dosyadaki 2.443 ciftin yollari yeni dosyada birebir ayni cikti
 (0 fark). Yani kurallar degismedi, sadece kapsam buyudu.
+
+18.12.2026 - Belgeler K1 V2.1'e gore guncellendi
+------------------------------------------------
+Arzu 16.12'de her seyi main'e birlestirdi (commit cc98694) ve V2.1 teslimini
+yukledi: K1_V21_Final_Delivery.zip. Bildirdigim uc eksigi de kapatmis:
+  kg_adapter.py:78  assert len(self.pairs) == 7641   (eskiden 2443, patiyordu)
+  ilac_komsu_362.csv ve cift_aciklama_7641.csv'ye gecmis
+  biological_paths artik bosaltilmiyor, yol gorunumu acik
+Ortak yan etki kapsami 283 -> 330 ilaca cikti. V2.1 notlarinda kaynak olarak
+benim commit'im yazili (e74a2cd).
+
+Veri Sozlugu ve Graf Semasi guncellendi (eski haller yedek_18_12/ klasorunde):
+  286 ilac / 2.443 cift        -> 362 ilac / 7.641 cift
+  283 DrugBank kimligi         -> 359
+  aciklama_283.py (285 ilac)   -> aciklama_362.py (361 ilac)
+  ilac_komsu_283.csv 143.893   -> ilac_komsu_362.csv 219.631 satir
+  cift_aciklama_2443.csv       -> cift_aciklama_7641.csv
+  CancerDDI_Clean_20_epoch...  -> K1_Expanded_362_20Epoch_Seed42
+  kapsam %57,3 (test %54,8)    -> %53,1 (test %52,8)
+  yol bulunamayan 25 cift      -> 71 cift (48 Megestrol, 16 Medroxyprogesterone,
+                                  7'sinde hic ortaklik yok)
+  gecici esleme 185 cift       -> 236 cift
+  CYP3A4 980 cift              -> 2.948 cift
+  kemoterapi ilaci 26          -> 95 (DRKG ATC kayitlarina gore)
+  sizinti notu: V2.1 egitim grafinda hic ilac-ilac ve ilac-yan etki kenari yok
+Veri Sozlugu'ne dort yeni dosya satiri eklendi: model_ilac_siniflari.csv,
+yon_analizi.csv, yeni_ilaclar/01 ve 02. Ikisinin eski kapsamda uretildigi
+satirda belirtildi.
+Word'de acilis dogrulandi: Veri Sozlugu 12 sayfa / 19 tablo, Graf Semasi
+6 sayfa / 5 tablo / 1 resim (sema resmi yerinde).
+
+KALAN: depo README.md hala V1 (286 ilac, 2443 cift, 283 ilac, port 8003 ve
+V1 baslatma komutu). Gercek V2.1: 362/359/7641, port 8004,
+api.multidrug_api:app. Arzu'ya soylenecek.
+ibrahim-veri dali main'e birlestirilmedi; 33 dosyam main'de yok.
