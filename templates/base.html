@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}DDI Platform{% endblock %}</title>
+  <title>{% block title %}OncoDDI{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body data-page="{% block page %}{% endblock %}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}" data-user-id="{% if user.is_authenticated %}{{ user.pk }}{% else %}guest{% endif %}" {% block attrs %}{% endblock %}>
   <a class="skip" href="#main">Skip to content</a>
   <aside class="sb">
-    <a class="logo" href="{% url 'core:home' %}"><b>DDI Platform</b><span>Drug Interaction Analysis System</span></a>
+    <a class="logo" href="{% url 'core:home' %}"><b>OncoDDI</b><span>Drug Interaction Analysis System</span></a>
     <nav aria-label="Main menu">
       <span class="mh">MENU</span>
       <a href="{% url 'core:home' %}">Dashboard</a>
@@ -21,7 +21,7 @@
   </aside>
   <div class="wr">
     <header class="tb">
-      <span class="tt">{% block heading %}DDI Platform{% endblock %}</span>
+      <span class="tt">{% block heading %}OncoDDI{% endblock %}</span>
       <div class="ac">
         {% if user.is_authenticated %}
           <span class="nt">Signed in as <b>{{ user.username }}</b></span>
