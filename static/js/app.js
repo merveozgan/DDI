@@ -1533,7 +1533,7 @@ function renderMulti(r) {
       Research prototype only.
       Scores are not clinical probabilities.
       Higher-order interactions are not directly modeled.
-      DrugBank mappings are provisional.
+      DRKG mappings are provisional.
     </p>
 
     <div class="rw">
@@ -1622,7 +1622,7 @@ const card = p => {
     ${kg}
 
     <p class="nt">
-      DrugBank mappings are provisional.
+      DRKG mappings are provisional.
       For research use only.
     </p>
 
@@ -1802,7 +1802,7 @@ const pages = {
         $('#list').innerHTML = r.map(d => `
           <article class="cd">
             <h3>${E(d.n)}</h3>
-            <p class="nt">DrugBank ID: ${E(d.id)}</p>
+            <p class="nt">Drug ID: ${E(d.id)}</p>
             <p class="nt">Mapping: ${E(d.mapping_status)}</p>
             <div class="rw">
               <a class="bt b2"
@@ -1851,7 +1851,7 @@ const pages = {
           <dt>Drug name</dt>
           <dd>${E(d.n)}</dd>
 
-          <dt>DrugBank ID</dt>
+          <dt>Drug ID</dt>
           <dd>${E(d.id)}</dd>
 
           <dt>Mapping status</dt>
@@ -1860,7 +1860,7 @@ const pages = {
 
         <p class="nt">
           This drug is supported by the model.
-          DrugBank mapping is provisional.
+          DRKG mapping is provisional.
         </p>
 
         <div class="rw">
