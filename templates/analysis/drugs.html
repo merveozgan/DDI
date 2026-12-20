@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
-{% block title %}Drugs · DDI Platform{% endblock %}
+{% block title %}Drugs · OncoDDI{% endblock %}
 {% block heading %}Drugs{% endblock %}
 {% block page %}drugs{% endblock %}
 {% block content %}
-<div><label class="lb" for="q">Search by drug name or DrugBank ID</label><input id="q" class="in" autocomplete="off"></div>
+<div><label class="lb" for="q">Search by drug name or ID</label><input id="q" class="in" autocomplete="off"></div>
 <p id="n" class="nt" role="status"></p><p id="msg" class="nt" role="status"></p>
 <div id="list" class="gr"></div>
-<p class="nt">SumGNN drug catalog. DrugBank mappings are provisional.</p>
+<p class="nt">SumGNN drug catalog. DRKG mappings are provisional.</p>
 {% endblock %}
